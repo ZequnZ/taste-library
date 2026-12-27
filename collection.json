@@ -175,7 +175,7 @@
       "origin": {
         "source": "Author-supplied OrbitThemeToggle exploration, developed with another agent.",
         "context": "A configurable sun/moon theme switch explored in a private React tuning demo.",
-        "permission": "Author authorized inclusion and reuse in this library."
+        "permission": "Author authorized inclusion and reuse in this library. The built-in sun icon is adapted from Lucide (ISC License), credited in the component source; the moon icon is a separate drawing."
       }
     }
   ]

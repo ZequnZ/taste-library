@@ -41,6 +41,7 @@ const rules = {
     const cssFile = entry.files.find(file => file.endsWith('.css'));
     assert(entry.files.filter(file => file.endsWith('.css')).length <= 1, `React entry accepts one plain CSS file: ${entry.id}`);
     if (cssFile) assert.equal(basename(cssFile), `${component}.css`, `CSS must match component name: ${entry.id}`);
+    assert(typeof entry.previewProp === 'string' && identifier.test(entry.previewProp), `React entry needs a previewProp naming a boolean prop: ${entry.id}`);
     let combinedJS = '';
     for (const file of entry.files) {
       assert(/\.(jsx|css)$/.test(file) && !file.endsWith('.module.css'), `React files must be JSX or plain CSS: ${file}`);
@@ -78,6 +79,12 @@ const rules = {
         assert(entry.dependencies?.[dependency] && packages.dependencies?.[dependency], `React import needs an approved, declared dependency: ${specifier} (${entry.id})`);
       }
       if (file === main && cssFile) assert(imports.includes(`./${basename(cssFile)}`), `Component must import its CSS: ${entry.id}`);
+      if (file === main) {
+        // The preview prop must be a real, destructured prop of the default export.
+        const params = text.match(/\bexport\s+default\s+function\s*[A-Za-z_$]*[\w$]*\s*\(\s*\{([\s\S]*?)\}\s*(?:=\s*\{\s*\}\s*)?\)/)?.[1];
+        assert(params !== undefined, `React main file must destructure props in its default-export function: ${entry.id}`);
+        assert(new RegExp(`(?:^|[\\s,])${entry.previewProp.replace(/\$/g, '\\$')}\\s*(?:[:=,]|$)`).test(params.trim()), `previewProp is not a prop of the component: ${entry.previewProp} (${entry.id})`);
+      }
       // Check literal class tokens, including the fixed part of template strings.
       for (const [, quote, classes] of text.matchAll(/\bclassName\s*=\s*\{?\s*(["'`])([\s\S]*?)\1/g)) {
         const literal = quote === '`' ? classes.replace(/\$\{[^}]*\}/g, '') : classes;
@@ -114,10 +121,7 @@ for (const entry of collection.entries) {
   const listed = (await list(`elements/${entry.id}`)).map(name => `elements/${entry.id}/${name}`);
   assert.deepEqual(listed.sort(), [...entry.files].sort(), `Folder and files list differ: ${entry.id}`);
   await rules[entry.kind](entry);
-  if (entry.previewProp !== undefined) {
-    assert.equal(entry.kind, 'react', `previewProp is for React entries: ${entry.id}`);
-    assert(typeof entry.previewProp === 'string' && identifier.test(entry.previewProp), `Invalid previewProp: ${entry.id}`);
-  }
+  if (entry.previewProp !== undefined) assert.equal(entry.kind, 'react', `previewProp is for React entries: ${entry.id}`);
   if (entry.playground !== undefined) {
     assert.equal(entry.kind, 'react', `Playgrounds are for React entries: ${entry.id}`);
     validatePlayground(entry.playground);

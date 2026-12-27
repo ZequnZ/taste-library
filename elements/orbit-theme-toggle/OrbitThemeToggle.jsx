@@ -11,6 +11,7 @@ const iconProps = {
   'aria-hidden': true,
 };
 
+// Sun icon adapted from Lucide (https://lucide.dev, ISC License, (c) Lucide Contributors).
 function SunIcon({ size }) {
   return (
     <svg width={size} height={size} {...iconProps}>

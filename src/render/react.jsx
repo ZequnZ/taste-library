@@ -1,14 +1,11 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import Playground from '../playground/Playground.jsx';
+import { previewPropsFor } from './preview-props.js';
 
 // A query keeps compiled gallery imports separate from the unchanged public JSX.
 const components = import.meta.glob('/elements/*/*.jsx', { query: '?gallery' });
 const states = new WeakMap();
-
-const previewPropsFor = (entry, active) => (
-  active === undefined ? {} : { [entry.previewProp ?? 'active']: active }
-);
 
 const render = state => {
   if (!state.root || !state.Component) return;

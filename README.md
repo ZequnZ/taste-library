@@ -56,7 +56,7 @@ elements/<id>/
   <ComponentName>.css   optional, imported by the component
 ```
 
-- Renders with no required props. Keep copied sources free of gallery-only props or boilerplate: set `previewProp` in `collection.json` (for example, `"previewProp": "isDark"`) so card hover and Hold active drive the component's own boolean state prop (falling back to `active` only when omitted). Releasing Hold restores the component's local state.
+- Renders with no required props. Keep copied sources free of gallery-only props or boilerplate: set `previewProp` in `collection.json` (for example, `"previewProp": "isDark"`) so card hover and Hold active drive the component's own boolean state prop. It is required for React entries, and the validator checks that the default export destructures it. Releasing Hold restores the component's local state.
 - Styling is a plain CSS file with classes and custom properties prefixed by the entry id (`.magnetic-button`, `--magnetic-button-bg`; `--accent` is also allowed). No CSS Modules, Tailwind or CSS-in-JS, so the files drop into any React setup.
 - Imports only `react` and files in its own folder. Any other package needs approval and is listed in the entry's `dependencies` (`{ "motion": "^12.0.0" }`).
 - Honours `prefers-reduced-motion` in CSS, and in JS when motion is driven by JavaScript.
@@ -65,7 +65,7 @@ The gallery lazy-loads compiled components through `src/render/react.jsx` and un
 
 #### Orbit theme toggle
 
-The **Components** group starts with `orbit-theme-toggle`. Copy `OrbitThemeToggle.jsx` and `OrbitThemeToggle.css` into the same folder, then use `<OrbitThemeToggle />`. It manages local light/dark state, or accepts controlled `isDark` and `onChange` props. It reports the selected theme without changing your app's theme automatically. Optional props retain sizing, orbit, duration, easing, cross-fade, upright icons and custom icon overrides, with built-in inline sun/moon SVGs and pure CSS reduced-motion handling. The detail page includes a live prop playground; its controls and orbit guide remain separate from the reusable element.
+The **Components** group starts with `orbit-theme-toggle`. Copy `OrbitThemeToggle.jsx` and `OrbitThemeToggle.css` into the same folder, then use `<OrbitThemeToggle />`. It manages local light/dark state, or accepts controlled `isDark` and `onChange` props. It reports the selected theme without changing your app's theme automatically. Optional props retain sizing, orbit, duration, easing, cross-fade, upright icons and custom icon overrides, with built-in inline sun/moon SVGs (the sun adapted from Lucide, ISC, credited in the source) and pure CSS reduced-motion handling. The detail page includes a live prop playground; its controls and orbit guide remain separate from the reusable element.
 
 ### React prop playgrounds
 
