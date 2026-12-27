@@ -15,9 +15,9 @@ Every element lives in its own folder, `elements/<id>/`. Links below are relativ
 ### React component (`kind: "react"`)
 
 - `elements/<id>/<ComponentName>.jsx` (default export) plus an optional `<ComponentName>.css` that the component imports.
-- Renders with no required props. An optional `active` prop forces the preview state. Without it, each component uses its native interaction (for example, click or keyboard activation for a switch).
-- Classes are prefixed with the entry id. Only `react` and files in the same folder are imported, unless the entry lists `dependencies`.
-- Respects `prefers-reduced-motion` in both CSS and any JavaScript-driven motion.
+- Renders with no required props. Each entry's `previewProp` in `collection.json` names an existing boolean prop that gallery previews (card hover, Hold active) drive, keeping element files free of gallery-only props. Outside those previews, each component uses its native interaction (for example, click or keyboard activation for a switch).
+- Classes and custom properties (other than `--accent`) are prefixed with the entry id. Only `react` and files in the same folder are imported, unless the entry lists `dependencies`.
+- Respects `prefers-reduced-motion` in CSS, and in JS when motion is JS-driven.
 - Optional `playground` metadata in `collection.json` describes live range, select and boolean controls on the detail page. The gallery shows prop names, reset and a copyable usage example containing only changed props; demo-only controls never enter the copied usage or element sources.
 
 ### Shared
@@ -46,7 +46,7 @@ Every element lives in its own folder, `elements/<id>/`. Links below are relativ
 
 ## Components
 
-- [Orbit theme toggle](elements/orbit-theme-toggle/OrbitThemeToggle.jsx): React component. Sun and moon share an orbit; click to switch or reverse mid-spin. Copy its companion [CSS](elements/orbit-theme-toggle/OrbitThemeToggle.css) too. No required props; optional controlled `isDark` / `onChange`, sizing and motion props. Uses bundled Lucide icons with ISC and Feather MIT notices. Source: author-supplied agent exploration; reuse authorized for this library. Saved as material to explore, not a confirmed preference.
+- [Orbit theme toggle](elements/orbit-theme-toggle/OrbitThemeToggle.jsx): React component. Sun and moon share an orbit; click to switch or reverse mid-spin. Copy its companion [CSS](elements/orbit-theme-toggle/OrbitThemeToggle.css) too. No required props; optional controlled `isDark` / `onChange`, sizing, motion and custom icon props with built-in inline sun/moon SVGs (sun adapted from Lucide, ISC, credited in the source). Source: author-supplied agent exploration; reuse authorized for this library. Saved as material to explore, not a confirmed preference.
 
 ## Origin
 

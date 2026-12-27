@@ -20,7 +20,13 @@ llm.txt              agent index, served at /llm.txt
 collection.json      authoritative metadata: families, kinds, entries, origin
 elements/<id>/       one folder per entry, holding only that entry's files
 public/fonts/        Fredoka SemiBold and its licence
-src/                 gallery (main.js, style.css, render/html.js and react.jsx)
+src/                 gallery app
+  main.js            bootstrap, hash router, site theme toggle
+  registry.js        collection lookup, raw source loading, renderer dispatch
+  style.css          gallery styles
+  views/             gallery grid, detail workbench, element navigation
+  render/            preview mount/unmount adapters (html.js, react.jsx)
+  playground/        shared live prop controls, config validation, demo adapters
 scripts/validate.mjs metadata and snippet rules
 tests/               Playwright browser tests
 ```
@@ -50,16 +56,16 @@ elements/<id>/
   <ComponentName>.css   optional, imported by the component
 ```
 
-- Renders with no required props. An optional `active` boolean forces the preview state, which the gallery uses for card hover and Hold active. Without it, the component uses its native interaction. Releasing Hold restores its own state.
-- Styling is a plain CSS file with classes prefixed by the entry id (`.magnetic-button`, `.magnetic-button-dot`). No CSS Modules, Tailwind or CSS-in-JS, so the files drop into any React setup.
+- Renders with no required props. Keep copied sources free of gallery-only props or boilerplate: set `previewProp` in `collection.json` (for example, `"previewProp": "isDark"`) so card hover and Hold active drive the component's own boolean state prop. It is required for React entries, and the validator checks that the default export destructures it. Releasing Hold restores the component's local state.
+- Styling is a plain CSS file with classes and custom properties prefixed by the entry id (`.magnetic-button`, `--magnetic-button-bg`; `--accent` is also allowed). No CSS Modules, Tailwind or CSS-in-JS, so the files drop into any React setup.
 - Imports only `react` and files in its own folder. Any other package needs approval and is listed in the entry's `dependencies` (`{ "motion": "^12.0.0" }`).
-- Honours `prefers-reduced-motion` in CSS and in any JavaScript-driven motion.
+- Honours `prefers-reduced-motion` in CSS, and in JS when motion is driven by JavaScript.
 
 The gallery lazy-loads compiled components through `src/render/react.jsx` and unmounts their React roots when navigating. Source files are still served and copied unchanged. React and React DOM are runtime dependencies; no icon or animation package is needed for the first entry.
 
 #### Orbit theme toggle
 
-The **Components** group starts with `orbit-theme-toggle`. Copy `OrbitThemeToggle.jsx` and `OrbitThemeToggle.css` into the same folder, then use `<OrbitThemeToggle />`. It manages local light/dark state, or accepts controlled `isDark` and `onChange` props. It reports the selected theme without changing your app's theme automatically. Optional props retain the exploration's sizing, orbit, duration, easing, cross-fade, upright icons and custom icon controls. Bundled icons retain Lucide ISC and Feather MIT notices in the JSX. The detail page includes a live prop playground; its controls and orbit guide remain separate from the reusable element.
+The **Components** group starts with `orbit-theme-toggle`. Copy `OrbitThemeToggle.jsx` and `OrbitThemeToggle.css` into the same folder, then use `<OrbitThemeToggle />`. It manages local light/dark state, or accepts controlled `isDark` and `onChange` props. It reports the selected theme without changing your app's theme automatically. Optional props retain sizing, orbit, duration, easing, cross-fade, upright icons and custom icon overrides, with built-in inline sun/moon SVGs (the sun adapted from Lucide, ISC, credited in the source) and pure CSS reduced-motion handling. The detail page includes a live prop playground; its controls and orbit guide remain separate from the reusable element.
 
 ### React prop playgrounds
 

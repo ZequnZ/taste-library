@@ -14,7 +14,12 @@ export default function OrbitDemo({ Component, props, active, demo }) {
       '--demo-radius': `${orbitRadius}px`,
     }}>
       {guide && <span className="orbit-demo-guide" aria-hidden="true"><span /></span>}
-      <Component {...props} active={active} isDark={dark} onChange={setDark} className={guide ? 'orbit-demo-unclipped' : ''} />
+      <Component
+        {...props}
+        isDark={selected}
+        onChange={value => { if (active === undefined) setDark(value); }}
+        className={guide ? 'orbit-demo-unclipped' : ''}
+      />
     </div>
     <p className="orbit-demo-state">{selected ? 'Dark' : 'Light'} mode{active === true ? ' · Held active' : ''}</p>
   </div>;

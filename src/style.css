@@ -19,7 +19,7 @@ h1, h2, p { margin: 0; }
 .brand { font-weight: 600; text-decoration: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .header-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; }
-.header-actions .orbit-theme-toggle { display: block; --toggle-border: var(--line); --toggle-bg: var(--surface); color: var(--accent); }
+.header-actions .orbit-theme-toggle { display: block; --orbit-theme-toggle-border: var(--line); --orbit-theme-toggle-bg: var(--surface); color: var(--accent); }
 .header-actions :hover { color: var(--fg); }
 #app { padding: clamp(40px, 7vw, 80px) 0 80px; }
 
@@ -138,7 +138,7 @@ pre { margin: 0; padding: 16px; background: var(--surface); font: 12.5px/1.6 ui-
 .playground-notes p { max-width: 76ch; margin-top: 8px; }
 .orbit-demo { display: grid; justify-items: center; gap: 20px; }
 .orbit-demo-window { position: relative; display: flex; justify-content: center; }
-.orbit-demo-window .orbit-theme-toggle { flex: 0 0 auto; --toggle-border: var(--line); --toggle-bg: var(--surface); color: var(--accent); }
+.orbit-demo-window .orbit-theme-toggle { flex: 0 0 auto; --orbit-theme-toggle-border: var(--line); --orbit-theme-toggle-bg: var(--surface); color: var(--accent); }
 .orbit-demo-window .orbit-demo-unclipped { overflow: visible; border-style: dashed; border-color: var(--accent); }
 .orbit-demo-guide { position: absolute; pointer-events: none; left: calc(50% - var(--demo-radius)); top: calc(var(--demo-size) / 2); width: calc(var(--demo-radius) * 2); height: calc(var(--demo-radius) * 2); border: 1px dotted var(--accent); border-radius: 50%; opacity: .65; }
 .orbit-demo-guide > span { position: absolute; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; left: calc(50% - 2.5px); top: calc(50% - 2.5px); }

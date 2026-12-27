@@ -126,7 +126,6 @@ test('original sizing and motion options work and reduced motion updates live', 
   await toggle.click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(() => pivot(page).evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
-  await expect.poll(() => toggle.evaluate(el => el.style.getPropertyValue('--orbit-theme-toggle-duration'))).toBe('0ms');
   expect(await page.locator('.orbit-theme-toggle-icon').first().evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
   await toggle.click();
   expect(await pivot(page).evaluate(el => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
