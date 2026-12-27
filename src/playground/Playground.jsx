@@ -10,9 +10,22 @@ export default function Playground({ Component, entry, active, controlsHost }) {
   const [values, setValues] = React.useState(() => defaultsFor(config));
   const componentName = entry.files[0].split('/').at(-1).replace(/\.jsx$/, '');
   const props = valuesFor(config, values);
+  const previewProps = active === undefined ? {} : { [entry.previewProp ?? 'active']: active };
   const Demo = demos[`./demos/${config.demo}.jsx`];
   return <>
-    {Demo ? <Demo Component={Component} props={props} active={active} demo={valuesFor(config, values, 'demo')} /> : <Component {...props} active={active} />}
-    {createPortal(<Controls config={config} values={values} componentName={componentName} usage={usageFor(componentName, config, values)} onChange={(name, value) => setValues(current => ({ ...current, [name]: value }))} onReset={() => setValues(defaultsFor(config))} />, controlsHost)}
+    {Demo
+      ? <Demo Component={Component} props={props} active={active} demo={valuesFor(config, values, 'demo')} />
+      : <Component {...props} {...previewProps} />}
+    {createPortal(
+      <Controls
+        config={config}
+        values={values}
+        componentName={componentName}
+        usage={usageFor(componentName, config, values)}
+        onChange={(name, value) => setValues(current => ({ ...current, [name]: value }))}
+        onReset={() => setValues(defaultsFor(config))}
+      />,
+      controlsHost,
+    )}
   </>;
 }

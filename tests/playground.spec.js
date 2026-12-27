@@ -174,9 +174,10 @@ test('motion controls honor reduced motion live and all responsive controls stay
   await toggleIn(page).click();
   await expect.poll(() => toggleIn(page).locator('.orbit-theme-toggle-pivot').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('2s');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect.poll(() => toggleIn(page).evaluate(el => el.style.getPropertyValue('--orbit-theme-toggle-duration'))).toBe('0ms');
+  await expect.poll(() => toggleIn(page).locator('.orbit-theme-toggle-pivot').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+  await expect.poll(() => toggleIn(page).locator('.orbit-theme-toggle-icon').first().evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
   await moveRange(page, 'duration', 3000);
-  await expect.poll(() => toggleIn(page).evaluate(el => el.style.getPropertyValue('--orbit-theme-toggle-duration'))).toBe('0ms');
+  await expect.poll(() => toggleIn(page).locator('.orbit-theme-toggle-pivot').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect.poll(() => toggleIn(page).locator('.orbit-theme-toggle-pivot').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('3s');
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {

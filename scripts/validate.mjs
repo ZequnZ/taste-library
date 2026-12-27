@@ -13,6 +13,9 @@ const ids = new Set(collection.entries.map(entry => entry.id));
 const list = async dir => (await readdir(dir)).filter(name => !name.startsWith('.'));
 const noComments = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const scoped = (name, id) => name === id || name.startsWith(`${id}-`);
+const identifier = /^[A-Za-z_$][\w$]*$/;
+const jsMotion = /\b(?:requestAnimationFrame|setInterval)\b|\.animate\s*\(/;
+const localPath = /(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)[^\s"]+/;
 
 assert.equal(ids.size, collection.entries.length, 'Duplicate entry id');
 await access(collection.requires.file);
@@ -50,6 +53,9 @@ const rules = {
             assert(scoped(name, entry.id), `CSS class must use entry prefix: ${name} (${entry.id})`);
           }
         }
+        for (const [, prop] of text.matchAll(/--([A-Za-z_][\w-]*)/g)) {
+          assert(prop === 'accent' || scoped(prop, entry.id), `CSS variable must be --accent or use entry prefix: --${prop} (${entry.id})`);
+        }
         assert(!/@import\b|@apply\b/.test(text), `React CSS must be self-contained, without imports or Tailwind: ${file}`);
         continue;
       }
@@ -80,7 +86,9 @@ const rules = {
         }
       }
     }
-    assert(combinedJS.includes('prefers-reduced-motion'), `React JS needs reduced-motion handling: ${entry.id}`);
+    if (!cssFile || jsMotion.test(combinedJS)) {
+      assert(combinedJS.includes('prefers-reduced-motion'), `React JS-driven motion needs reduced-motion handling: ${entry.id}`);
+    }
     // No-required-props and actual reduced-motion behaviour are covered by browser tests.
   },
 };
@@ -100,10 +108,16 @@ for (const entry of collection.entries) {
   for (const file of entry.files) {
     assert(file.startsWith(`elements/${entry.id}/`) && file.split('/').length === 3 && posix.normalize(file) === file && !file.includes('\\'), `File outside elements/${entry.id}/: ${file}`);
     await access(file);
+    const content = await readFile(file, 'utf8');
+    assert(!localPath.test(content), `Local filesystem path in ${file}: ${content.match(localPath)?.[0]}`);
   }
   const listed = (await list(`elements/${entry.id}`)).map(name => `elements/${entry.id}/${name}`);
   assert.deepEqual(listed.sort(), [...entry.files].sort(), `Folder and files list differ: ${entry.id}`);
   await rules[entry.kind](entry);
+  if (entry.previewProp !== undefined) {
+    assert.equal(entry.kind, 'react', `previewProp is for React entries: ${entry.id}`);
+    assert(typeof entry.previewProp === 'string' && identifier.test(entry.previewProp), `Invalid previewProp: ${entry.id}`);
+  }
   if (entry.playground !== undefined) {
     assert.equal(entry.kind, 'react', `Playgrounds are for React entries: ${entry.id}`);
     validatePlayground(entry.playground);
@@ -114,7 +128,6 @@ for (const entry of collection.entries) {
 
 for (const folder of await list('elements')) assert(ids.has(folder), `Folder without a collection entry: elements/${folder}`);
 
-const localPath = /(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)[^\s"]+/;
 for (const [name, text] of [['collection.json', JSON.stringify(collection)], ['llm.txt', index]]) {
   assert(!localPath.test(text), `Local filesystem path in ${name}: ${text.match(localPath)?.[0]}`);
 }
