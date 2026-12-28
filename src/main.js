@@ -2,6 +2,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import OrbitThemeToggle from '../elements/orbit-theme-toggle/OrbitThemeToggle.jsx';
 import { entriesById, unmountPreview } from './registry.js';
+import { renderDesignLanguage } from './views/design-language.jsx';
 import { renderDetail } from './views/detail.js';
 import { revealCurrentElement } from './views/element-nav.js';
 import { renderGallery } from './views/gallery.js';
@@ -16,9 +17,16 @@ function route() {
   cleanups = [];
   for (const host of app.querySelectorAll('.preview[data-render-entry]')) unmountPreview(host);
   app.innerHTML = '';
-  const entry = entriesById.get(location.hash.replace(/^#\/?/, ''));
-  if (entry) renderDetail(app, entry, () => version === routeVersion, fn => cleanups.push(fn));
-  else renderGallery(app);
+  const hash = location.hash.replace(/^#\/?/, '');
+  const styleMatch = hash.match(/^styles\/([a-z0-9-]+)$/);
+  const entry = entriesById.get(hash);
+  if (styleMatch && renderDesignLanguage(app, styleMatch[1], fn => cleanups.push(fn))) {
+    // Design language page rendered.
+  } else if (entry) {
+    renderDetail(app, entry, () => version === routeVersion, fn => cleanups.push(fn));
+  } else {
+    renderGallery(app, fn => cleanups.push(fn));
+  }
   scrollTo(0, 0);
 }
 
