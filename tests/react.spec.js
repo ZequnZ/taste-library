@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+const collection = JSON.parse(readFileSync('collection.json', 'utf8'));
+const componentsCount = collection.entries.filter(entry => entry.family === 'components').length;
 const folder = 'elements/orbit-theme-toggle';
 const switchIn = page => page.getByRole('switch', { name: 'Dark mode' });
 const pivot = page => switchIn(page).locator('.orbit-theme-toggle-pivot');
@@ -34,7 +36,7 @@ test('Components card previews on hover and keyboard focus, then opens the detai
   await page.goto('/');
   const card = page.locator('[data-entry="orbit-theme-toggle"].card');
   const toggle = card.locator('[role="switch"]');
-  await expect(page.locator('#family-components')).toHaveText('Components 1');
+  await expect(page.locator('#family-components')).toHaveText(`Components ${componentsCount}`);
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
   await card.hover();
   await expect(toggle).toHaveAttribute('aria-checked', 'true');
