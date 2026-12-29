@@ -177,6 +177,62 @@
         "context": "A configurable sun/moon theme switch explored in a private React tuning demo.",
         "permission": "Author authorized inclusion and reuse in this library. The built-in sun icon is adapted from Lucide (ISC License), credited in the component source; the moon icon is a separate drawing."
       }
+    },
+    {
+      "id": "dot-pill-icon",
+      "title": "Dot & Pill icon",
+      "family": "components",
+      "kind": "react",
+      "description": "Eighteen stateful 9×9 icons built from S/M/L dots, pills, rings and diamonds.",
+      "related": ["orbit-theme-toggle", "line-beads"],
+      "files": [
+        "elements/dot-pill-icon/DotPillIcon.jsx",
+        "elements/dot-pill-icon/DotPillIcon.css"
+      ],
+      "previewProp": "active",
+      "playground": {
+        "controls": [
+          {
+            "name": "name",
+            "label": "Icon",
+            "type": "select",
+            "default": "play",
+            "options": [
+              { "label": "Home / Here", "value": "home" },
+              { "label": "Search / Target", "value": "search" },
+              { "label": "Folder / Open", "value": "folder" },
+              { "label": "Mail / Unread", "value": "mail" },
+              { "label": "Camera / Flash", "value": "camera" },
+              { "label": "User / Online", "value": "user" },
+              { "label": "Play / Pause", "value": "play" },
+              { "label": "Sound / Muted", "value": "sound" },
+              { "label": "Sliders / Tuned", "value": "sliders" },
+              { "label": "Locked / Open", "value": "lock" },
+              { "label": "Settings / Active", "value": "settings" },
+              { "label": "Trash / Open", "value": "trash" },
+              { "label": "Like / Liked", "value": "heart" },
+              { "label": "Star / Starred", "value": "star" },
+              { "label": "Bookmark / Saved", "value": "bookmark" },
+              { "label": "Check / Done", "value": "check" },
+              { "label": "Arrow / Go", "value": "arrow" },
+              { "label": "Send / Sent", "value": "send" }
+            ]
+          },
+          { "name": "size", "label": "Size", "type": "range", "default": 48, "min": 24, "max": 72, "step": 4, "unit": "px" },
+          { "name": "duration", "label": "Duration", "type": "range", "default": 260, "min": 0, "max": 600, "step": 20, "unit": "ms" },
+          { "name": "showMatrix", "label": "Show 9×9 matrix", "type": "boolean", "default": true }
+        ],
+        "notes": [
+          "Click the icon to toggle its idle and active states. Hold active forces the active state; reduced motion skips transitions.",
+          "For controlled state, pass active and onChange. Set interactive={false} for a non-button icon.",
+          "Inherits currentColor for primary ink and --accent for focal dots and diamonds. Also explored inside the Dot & Pill design language."
+        ]
+      },
+      "origin": {
+        "source": "Author-guided Dot & Pill design language exploration.",
+        "context": "Core 18-icon pack built on the v0.3 layered S/M/L dot, pill, ring and diamond system.",
+        "permission": "Author's own material; reuse authorized for this library."
+      }
     }
   ]
 }

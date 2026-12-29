@@ -11,6 +11,17 @@ const families = new Set(collection.families.map(family => family.id));
 const kinds = new Set(collection.kinds.map(kind => kind.id));
 const ids = new Set(collection.entries.map(entry => entry.id));
 const list = async dir => (await readdir(dir)).filter(name => !name.startsWith('.'));
+const walkFiles = async dir => {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const item of entries) {
+    if (item.name.startsWith('.')) continue;
+    const full = posix.join(dir, item.name);
+    if (item.isDirectory()) files.push(...await walkFiles(full));
+    else files.push(full);
+  }
+  return files;
+};
 const noComments = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const scoped = (name, id) => name === id || name.startsWith(`${id}-`);
 const identifier = /^[A-Za-z_$][\w$]*$/;
@@ -134,6 +145,13 @@ for (const folder of await list('elements')) assert(ids.has(folder), `Folder wit
 
 for (const [name, text] of [['collection.json', JSON.stringify(collection)], ['llm.txt', index]]) {
   assert(!localPath.test(text), `Local filesystem path in ${name}: ${text.match(localPath)?.[0]}`);
+}
+
+for (const dir of ['styles', 'src']) {
+  for (const file of await walkFiles(dir)) {
+    const content = await readFile(file, 'utf8');
+    assert(!localPath.test(content), `Local filesystem path in ${file}: ${content.match(localPath)?.[0]}`);
+  }
 }
 
 console.log(`Validated ${collection.entries.length} entries in ${families.size} families.`);

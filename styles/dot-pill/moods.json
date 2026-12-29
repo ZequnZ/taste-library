@@ -1,0 +1,206 @@
+{
+  "version": "0.3.0",
+  "status": "v0.3-core-grammar",
+  "scale": {
+    "grid": 9,
+    "pitch": 5,
+    "iconSizes": [24, 48],
+    "weights": {
+      "S": { "ratio": 0.38, "units": 1.9, "role": "Back planes, inner folds/creases, recessed frames, slider tracks, perforations, glints, trails" },
+      "M": { "ratio": 0.62, "units": 3.1, "role": "Primary contours, active strokes, solid rings/arcs, equal-peer frames and marks" },
+      "L": { "ratio": 0.88, "units": 4.4, "role": "Grounded bases, hero spines, graspable handles/fader caps, Pause bars, focal cores" }
+    }
+  },
+  "moods": [
+    {
+      "id": "atelier-paper",
+      "name": "Atelier Paper",
+      "tagline": "Warm craft paper, espresso ink, brass ochre accents",
+      "references": "Printmaker notebooks, risograph dots, warm brass hardware",
+      "motion": "Bouncy overshoot spring — beads feel physical and playful",
+      "matrix": "Subtle (15%)",
+      "radius": "Soft & generous (18px)",
+      "palette": {
+        "bg": "#f5f0e6",
+        "surface": "#faf7f0",
+        "border": "#dfd6c7",
+        "ink": "#241f1b",
+        "muted": "#7a7067",
+        "accent": "#b88343",
+        "accentInk": "#fffaf2"
+      },
+      "bestFor": "Personal sites, creative journals, friendly utilities"
+    },
+    {
+      "id": "braun-field",
+      "name": "Braun Field",
+      "tagline": "Matte aluminum gray, silk-screen charcoal, signal vermilion",
+      "references": "Braun calculators, Teenage Engineering hardware, speaker grilles",
+      "motion": "Crisp mechanical click — zero wobble, tactile precision",
+      "matrix": "Visible pegboard (22%)",
+      "radius": "Machined & tight (8px)",
+      "palette": {
+        "bg": "#e6e8e4",
+        "surface": "#f2f3f0",
+        "border": "#c9ccc5",
+        "ink": "#191b18",
+        "muted": "#666a63",
+        "accent": "#e24d28",
+        "accentInk": "#ffffff"
+      },
+      "bestFor": "Audio tools, pocket instruments, technical utilities"
+    },
+    {
+      "id": "phosphor-mono",
+      "name": "Phosphor Mono",
+      "tagline": "Carbon OLED dark surface, bone ink, phosphor lime telemetry",
+      "references": "Studio monitors, flip-dot boards, nocturnal consoles",
+      "motion": "Fast digital snap — immediate state response",
+      "matrix": "Exposed matrix (24%)",
+      "radius": "Clean technical (12px)",
+      "palette": {
+        "bg": "#0c0e11",
+        "surface": "#15191e",
+        "border": "#262d36",
+        "ink": "#eef2f6",
+        "muted": "#788492",
+        "accent": "#b5f04a",
+        "accentInk": "#0d1208"
+      },
+      "bestFor": "Developer tools, AI/agent consoles, dark dashboards"
+    },
+    {
+      "id": "swiss-editorial",
+      "name": "Swiss Editorial",
+      "tagline": "Gallery white, jet ink, Klein blue — sharp frames vs. round dots",
+      "references": "Swiss modernist posters, modular grid books, Bauhaus symbols",
+      "motion": "Measured ease-out — calm and typographic",
+      "matrix": "Whisper quiet (12%)",
+      "radius": "Sharp tension (2px)",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f7f5",
+        "border": "#141416",
+        "ink": "#0b0b0c",
+        "muted": "#66666c",
+        "accent": "#1b56e8",
+        "accentInk": "#ffffff"
+      },
+      "bestFor": "Portfolios, reading apps, documentation, editorial sites"
+    },
+    {
+      "id": "ceramic-pop",
+      "name": "Ceramic Pop",
+      "tagline": "Cool porcelain, deep navy-plum ink, vibrant coral enamel",
+      "references": "Japanese stationery, enamel pinboards, playful handhelds",
+      "motion": "Joyful spring bounce — expressive and toy-like",
+      "matrix": "Playful pegboard (18%)",
+      "radius": "Chunky enamel (22px, 2px borders)",
+      "palette": {
+        "bg": "#ecf0f6",
+        "surface": "#ffffff",
+        "border": "#ccd4e6",
+        "ink": "#1e2340",
+        "muted": "#656e91",
+        "accent": "#f0556c",
+        "accentInk": "#ffffff"
+      },
+      "bestFor": "Consumer apps, habit trackers, playful widgets"
+    },
+    {
+      "id": "cyanotype-blueprint",
+      "name": "Cyanotype Blueprint",
+      "tagline": "Prussian blue drafting paper, chalk-white ink, amber waypoints",
+      "references": "Architectural sun-prints, marine charts, technical drafting grids",
+      "motion": "Steady calibrated ease-out — drafted precision",
+      "matrix": "Exposed drafting grid (22%)",
+      "radius": "Crisp drafting corners (4px)",
+      "palette": {
+        "bg": "#0e294b",
+        "surface": "#14355e",
+        "border": "#2b568a",
+        "ink": "#f2f7fc",
+        "muted": "#8cb5df",
+        "accent": "#f7c948",
+        "accentInk": "#10243d"
+      },
+      "bestFor": "Maps, spatial tools, engineering docs, creative portfolios"
+    },
+    {
+      "id": "matcha-kyoto",
+      "name": "Matcha Kyoto",
+      "tagline": "Celadon washi paper, deep sumi-pine ink, vermilion seal accent",
+      "references": "Japanese stationery, tea tins, wooden abacus beads, hanko stamps",
+      "motion": "Calm unhurried settle — quiet and tactile",
+      "matrix": "Whisper quiet (12%)",
+      "radius": "Gentle organic (14px)",
+      "palette": {
+        "bg": "#edf1ea",
+        "surface": "#f7f9f4",
+        "border": "#cfd9c9",
+        "ink": "#192821",
+        "muted": "#617468",
+        "accent": "#c93b2b",
+        "accentInk": "#fffaf7"
+      },
+      "bestFor": "Writing & note apps, calm reading tools, mindful utilities"
+    },
+    {
+      "id": "eink-pocket",
+      "name": "E-Ink Pocket",
+      "tagline": "Pure monochrome e-paper — zero color, pure S/M/L weight & shape",
+      "references": "Playdate 1-bit UI, e-ink tablets, newspaper halftone prints",
+      "motion": "Instant stepped refresh — crisp paper flip",
+      "matrix": "High-contrast grid (24%)",
+      "radius": "Utilitarian crisp (4px, 1.5px rules)",
+      "palette": {
+        "bg": "#dfdfda",
+        "surface": "#ecece7",
+        "border": "#2b2b28",
+        "ink": "#161614",
+        "muted": "#6c6c66",
+        "accent": "#111110",
+        "accentInk": "#f3f3ee"
+      },
+      "bestFor": "Minimal utilities, focus timers, reading lists, distraction-free apps"
+    },
+    {
+      "id": "cassette-amber",
+      "name": "Cassette Amber",
+      "tagline": "Smoked espresso dark housing, cream ink, glowing amber VFD peaks",
+      "references": "1970s hi-fi amplifiers, analog VU meters, smoked acrylic & walnut",
+      "motion": "Oil-damped analog glide — weighty and smooth",
+      "matrix": "Warm console grid (20%)",
+      "radius": "Machined hi-fi (10px)",
+      "palette": {
+        "bg": "#14110f",
+        "surface": "#1e1916",
+        "border": "#3a3029",
+        "ink": "#f2e8dc",
+        "muted": "#988677",
+        "accent": "#f59e2d",
+        "accentInk": "#1a1208"
+      },
+      "bestFor": "Audio/music apps, cozy dark mode tools, media players"
+    },
+    {
+      "id": "glass-pastel",
+      "name": "Glass Pastel",
+      "tagline": "Lilac-ice mist, deep plum-indigo ink, electric violet accents",
+      "references": "Translucent handheld shells, frosted acrylic, modern soft-tech",
+      "motion": "Silky elastic spring — light and contemporary",
+      "matrix": "Soft mist grid (16%)",
+      "radius": "Pill-forward soft (20px)",
+      "palette": {
+        "bg": "#f1effa",
+        "surface": "#faf9ff",
+        "border": "#d8d2f0",
+        "ink": "#221a3b",
+        "muted": "#726894",
+        "accent": "#7346f6",
+        "accentInk": "#ffffff"
+      },
+      "bestFor": "Modern consumer apps, AI companions, creative dashboards"
+    }
+  ]
+}
