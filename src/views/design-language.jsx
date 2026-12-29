@@ -2,7 +2,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import DotPillIcon, { DOT_PILL_ICONS, DOT_PILL_ICON_NAMES } from '../../elements/dot-pill-icon/DotPillIcon.jsx';
 
-const SIZES = [16, 20, 24, 32, 48];
+const SIZES = [24, 48];
 
 const PALETTE = [
   { label: 'Porcelain', hex: '#ecf0f6' },
@@ -52,7 +52,7 @@ const ELEMENTS = [
 ];
 
 function DotPillLanguagePage() {
-  const [size, setSize] = React.useState(32);
+  const [size, setSize] = React.useState(48);
   const [showMatrix, setShowMatrix] = React.useState(true);
   const [selected, setSelected] = React.useState('play');
   const [activeMap, setActiveMap] = React.useState({});
@@ -72,7 +72,7 @@ function DotPillLanguagePage() {
   };
 
   const usageParts = [`name="${selected}"`];
-  if (size !== 40) usageParts.push(`size={${size}}`);
+  if (size !== 48) usageParts.push(`size={${size}}`);
   if (!showMatrix) usageParts.push('showMatrix={false}');
   if (activeMap[selected]) usageParts.push('defaultActive');
   const usageSnippet = `<DotPillIcon ${usageParts.join(' ')} />`;
@@ -93,10 +93,10 @@ function DotPillLanguagePage() {
       <section className="dl-ceramic" aria-labelledby="dl-title">
         <header className="dl-hero">
           <div className="dl-hero-copy">
-            <p className="dl-eyebrow">Design language · v0.1 draft · Palette #5 Ceramic Pop</p>
+            <p className="dl-eyebrow">Design language · v0.2 draft · Palette #5 Ceramic Pop</p>
             <h1 id="dl-title">Dot &amp; Pill</h1>
             <p className="dl-lead">
-              A grid-aligned visual language built from four elements — S/M/L dots, S/M/L straight pills, hollow rings and accent diamonds. Straight strokes fuse into pills; curves stay as tactile bead arcs.
+              A 9×9 grid-aligned visual language built from four elements — S/M/L dots, S/M/L straight &amp; angled pills, hollow rings and accent diamonds. Straight and angled contours fuse into pills; curves stay as tactile bead arcs.
             </p>
           </div>
           <div className="dl-hero-actions">
@@ -135,7 +135,7 @@ function DotPillLanguagePage() {
           <div className="dl-section-head">
             <div>
               <h2 id="dl-icons-heading">16-icon core pack</h2>
-              <p className="dl-section-sub">Click any icon to toggle its idle and active states, or test legibility down to 16px.</p>
+              <p className="dl-section-sub">Click any icon to toggle its idle and active states, or compare UI (24px) and showcase (48px) scale.</p>
             </div>
             <div className="dl-controls">
               <div className="dl-size-group" role="group" aria-label="Icon size">
@@ -157,7 +157,7 @@ function DotPillLanguagePage() {
                 className={`dl-pill-btn${showMatrix ? ' is-selected' : ''}`}
                 onClick={() => setShowMatrix(v => !v)}
               >
-                7×7 matrix
+                9×9 matrix
               </button>
               <button type="button" className="dl-pill-btn" onClick={toggleAll}>
                 Toggle all
@@ -236,7 +236,7 @@ export function mountLanguageCardPreview(host) {
       <div className="language-preview-grid">
         {['play', 'sliders', 'search', 'theme'].map(name => (
           <span key={name} className="language-preview-chip">
-            <DotPillIcon name={name} active={active} size={26} showMatrix interactive={false} />
+            <DotPillIcon name={name} active={active} size={24} showMatrix interactive={false} />
           </span>
         ))}
       </div>

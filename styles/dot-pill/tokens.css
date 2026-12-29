@@ -1,15 +1,16 @@
-/* Dot & Pill Design System — v0.1 Exploratory Tokens
- * Base geometric scale + 5 switchable inspiration moods.
+/* Dot & Pill Design System — v0.2 Exploratory Tokens
+ * Base 9x9 geometric scale + 10 switchable inspiration moods.
  * Apply a mood with data-dp-mood="<id>" on any container.
  */
 
 :root,
 [data-dp-mood] {
   /* Core grid & S / M / L ratios (relative to 1u cell pitch) */
+  --dp-grid: 9;
   --dp-pitch: 5;
-  --dp-ratio-s: 0.31;
-  --dp-ratio-m: 0.59;
-  --dp-ratio-l: 0.87;
+  --dp-ratio-s: 0.38;
+  --dp-ratio-m: 0.62;
+  --dp-ratio-l: 0.88;
 
   /* Default fallback tokens (neutral, accent inherits --accent) */
   --dp-bg: #f5f0e6;

@@ -1,12 +1,14 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "exploratory-draft",
   "scale": {
+    "grid": 9,
     "pitch": 5,
+    "iconSizes": [24, 48],
     "weights": {
-      "S": { "ratio": 0.31, "units": 1.55, "role": "Quiet rails, ticks, micro sparks, secondary stems" },
-      "M": { "ratio": 0.59, "units": 2.95, "role": "Structural strokes, active fills, default bars" },
-      "L": { "ratio": 0.87, "units": 4.35, "role": "Focal anchors, graspable thumbs, fader caps, heavy spines" }
+      "S": { "ratio": 0.38, "units": 1.9, "role": "Quiet rails, secondary frames, raindrops, micro sparks, motion trails" },
+      "M": { "ratio": 0.62, "units": 3.1, "role": "Primary icon contours, active strokes, chevrons, arcs, equal-peer bars" },
+      "L": { "ratio": 0.88, "units": 4.4, "role": "Focal anchors, graspable thumbs, fader caps, Pause bars, heavy grounded bases" }
     }
   },
   "moods": [

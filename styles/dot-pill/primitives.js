@@ -1,12 +1,13 @@
-// Zero-dependency grid & primitive math for the Dot & Pill v0.1 system.
+// Zero-dependency grid & primitive math for the Dot & Pill v0.2 system (9x9 default grid).
 // Keeps every Dot (S/M/L), Pill (S/M/L), Ring, and Diamond aligned to one pitch.
 
+export const DEFAULT_GRID = 9;
 export const DEFAULT_PITCH = 5;
 
 export const WEIGHT_RATIOS = Object.freeze({
-  S: 0.31,
-  M: 0.59,
-  L: 0.87,
+  S: 0.38,
+  M: 0.62,
+  L: 0.88,
 });
 
 export function cellCenter(index, pitch = DEFAULT_PITCH) {
@@ -129,7 +130,7 @@ export function toRect(spec, pitch = DEFAULT_PITCH) {
 
   if (spec.kind === 'diamond') {
     // Keep diamond diagonal cleanly inside a 1x1 cell
-    const s = spec.weight === 'L' ? pitch * 0.69 : thickness * 0.86;
+    const s = spec.weight === 'L' ? pitch * 0.65 : spec.weight === 'S' ? pitch * 0.33 : pitch * 0.49;
     return {
       x,
       y,

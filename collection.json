@@ -183,7 +183,7 @@
       "title": "Dot & Pill icon",
       "family": "components",
       "kind": "react",
-      "description": "Sixteen stateful 7×7 icons built from S/M/L dots, pills, rings and diamonds.",
+      "description": "Sixteen stateful 9×9 icons built from S/M/L dots, pills, rings and diamonds.",
       "related": ["orbit-theme-toggle", "line-beads"],
       "files": [
         "elements/dot-pill-icon/DotPillIcon.jsx",
@@ -216,9 +216,9 @@
               { "label": "Pin / Pinned", "value": "pin" }
             ]
           },
-          { "name": "size", "label": "Size", "type": "range", "default": 40, "min": 16, "max": 72, "step": 4, "unit": "px" },
+          { "name": "size", "label": "Size", "type": "range", "default": 48, "min": 24, "max": 72, "step": 4, "unit": "px" },
           { "name": "duration", "label": "Duration", "type": "range", "default": 260, "min": 0, "max": 600, "step": 20, "unit": "ms" },
-          { "name": "showMatrix", "label": "Show 7×7 matrix", "type": "boolean", "default": true }
+          { "name": "showMatrix", "label": "Show 9×9 matrix", "type": "boolean", "default": true }
         ],
         "notes": [
           "Click the icon to toggle its idle and active states. Hold active forces the active state; reduced motion skips transitions.",

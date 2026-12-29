@@ -33,11 +33,15 @@ test('homepage shows Design languages section and navigates to Dot & Pill Cerami
   await page.getByRole('button', { name: 'Copy JSX' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('<DotPillIcon name="search"');
 
-  // Test size and matrix controls.
-  await page.getByRole('group', { name: 'Icon size' }).getByRole('button', { name: '24' }).click();
+  // Test size (24 / 48 only) and matrix controls.
+  const sizeGroup = page.getByRole('group', { name: 'Icon size' });
+  await expect(sizeGroup.getByRole('button')).toHaveCount(2);
+  await sizeGroup.getByRole('button', { name: '24' }).click();
   await expect(page.locator('.dl-icon-tile .dot-pill-icon-svg').first()).toHaveAttribute('width', '24');
+  await sizeGroup.getByRole('button', { name: '48' }).click();
+  await expect(page.locator('.dl-icon-tile .dot-pill-icon-svg').first()).toHaveAttribute('width', '48');
 
-  const matrixBtn = page.getByRole('button', { name: '7×7 matrix' });
+  const matrixBtn = page.getByRole('button', { name: '9×9 matrix' });
   await expect(matrixBtn).toHaveAttribute('aria-pressed', 'true');
   await matrixBtn.click();
   await expect(matrixBtn).toHaveAttribute('aria-pressed', 'false');
