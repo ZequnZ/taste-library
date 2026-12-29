@@ -19,12 +19,13 @@ Open http://127.0.0.1:4173. The gallery groups entries by family; hover or focus
 llm.txt              agent index, served at /llm.txt
 collection.json      authoritative metadata: families, kinds, entries, origin
 elements/<id>/       one folder per entry, holding only that entry's files
+styles/dot-pill/     Dot & Pill design language spec, tokens, moods and primitives
 public/fonts/        Fredoka SemiBold and its licence
 src/                 gallery app
   main.js            bootstrap, hash router, site theme toggle
   registry.js        collection lookup, raw source loading, renderer dispatch
   style.css          gallery styles
-  views/             gallery grid, detail workbench, element navigation
+  views/             gallery grid, detail workbench, element navigation, design language showcase
   render/            preview mount/unmount adapters (html.js, react.jsx)
   playground/        shared live prop controls, config validation, demo adapters
 scripts/validate.mjs metadata and snippet rules
@@ -100,7 +101,7 @@ For a custom preview, add `src/playground/demos/<demo>.jsx` and set `playground.
 
 The validator fails if a folder has no entry, if a folder and its `files` list differ, or if `llm.txt` is missing the link.
 
-Privacy: record where material came from in words, never as a local path. `npm run validate` rejects filesystem paths.
+Privacy: record where material came from in words, never as a local path. `npm run validate` rejects filesystem paths in `elements/`, `styles/`, `src/`, `collection.json` and `llm.txt`.
 
 ## For agents
 
