@@ -1,94 +1,88 @@
-# Dot & Pill Design Guideline (v0.2 Draft)
+# Dot & Pill Design Guideline (v0.3)
 
-> Status: exploratory draft. The primitive set (`Dot`, `Pill`, `Ring`, `Diamond`), `9×9` icon grid, `S / M / L` weight ladder, and core icon grammar are settled as the v0.2 base; mood, typography, container styling, and motion curves remain open to iterate.
+> Status: v0.3 settled core grammar. The four-element vocabulary (`Dot`, `Pill` straight/curved `Arc`, `Ring`, `Diamond`), `9×9` grid, `S / M / L` weight ladder, and layered icon grammar are settled; mood, container styling, and motion curves remain open to tune per product.
 
 ## 1. Core Thesis
 
-Everything in this visual language—icons, controls, meters, dividers, and micro-badges—is assembled from **grid-aligned dots and uniform-thickness pill bridges** sharing one three-step weight scale (`S / M / L`).
+**Dot & Pill** is a layered, tactile graphic language built on a **`9×9` grid** (`1u = 5`, `45×45` viewBox, primary optical sizes **`24px`** UI and **`48px`** display) using four cohesive elements that share one three-step weight scale (`S / M / L`):
 
 - **Reading surfaces stay quiet.** Body text and content areas use clean, calm surfaces.
 - **The dot/pill grammar lives on hardware & signals:** icons, switches, sliders, meters, dividers, active indicators, and subtle corner registration marks.
 
 ---
 
-## 2. Settled Elements & `9×9` Grid (v0.2)
+## 2. Settled Elements & Weight Ladder (v0.3)
 
-Icons live on an odd-centered **`9×9` grid** (columns/rows `0..8`, true center at `(4, 4)`), with cell pitch `1u = 5` (`45×45` viewBox). Primary optical render sizes are **`24px`** (UI) and **`48px`** (display/showcase).
-
-| Element | Span | Weight | Role |
+| Element | Geometry | Weight | Role |
 | :--- | :--- | :--- | :--- |
-| **Dot** | `1×1` cell | `S / M / L` | Base pixel mass, curves/beads, focal cores, motion trails |
-| **Pill** | `2+` cells (straight or angled bridge) | `S / M / L` | Connected straight & diagonal strokes, rails, fader caps, stems |
-| **Ring** | `1×1` cell (hollow circle) | `M / L` | Single hollow cavity, open keyhole, pupil, unlit indicator |
-| **Diamond** | `1×1` cell (45° soft square) | `M / L` | Focal jewel, active node, alert badge, crosshair center |
+| **Pill** *(straight or curved `Arc`)* | Connected rounded-cap stroke (`2+` cells or smooth circular arc) | `S / M / L` | Solid housings, rigid frames, tangible curved contours, rails, fader caps, stems |
+| **Ring** *(node or sized circle)* | Hollow circle (`1×1` cell cavity or sized radius at `S/M/L` stroke) | `S / M / L` | Solid circular barrels/hubs (lens, head, gear) or hollow inactive cavities (seal, punch-hole, keyhole, core) |
+| **Dot** | `1×1` filled circle | `S / M / L` | Abstract signals, motion trails, specular highlights, perforations, badges, sparks, LED cores |
+| **Diamond** | `1×1` 45° soft-cornered square | `S / M / L` | Fresh active focal jewel, sealed/starred core, alert/online badge, flash, peeking item |
 
-A **Dot** is geometrically a 1-cell **Pill** at the exact same thickness—so both share one unified weight ladder tuned for `9×9` clarity down to `24px`:
+All four elements share one unified thickness scale tuned for `9×9` clarity down to `24px`:
 
 | Weight | Ratio of `1u` | `1u = 5` value | Primary Job |
 | :--- | :--- | :--- | :--- |
-| **`S` (Fine)** | `~38%` | `1.90` | Quiet rails, secondary frames, raindrops, sparks, subtle motion trails |
-| **`M` (Structural)** | `~62%` | `3.10` | Primary icon contours, active strokes, chevrons, arcs, equal-peer bars |
-| **`L` (Focal)** | `~88%` | `4.40` | Graspable thumbs/fader caps, chunky cores, Pause bars, heavy grounded bases |
+| **`S` (Fine)** | `~38%` | `1.90` | Back planes, inner folds/creases, recessed frames, slider tracks, perforated ribs, glints, motion trails |
+| **`M` (Structural)** | `~62%` | `3.10` | Primary icon contours, active paths, lenses, arches, equal-peer frames and marks |
+| **`L` (Focal)** | `~88%` | `4.40` | Grounded bases, hero spines, graspable handles/fader caps, Pause bars, active focal cores |
 
 ### Geometric Guardrails
-1. **Stay inside the cell.** Even `L` (`88%`) leaves breathing room (`12%`) between adjacent cells so neighboring dots never blur into a blob.
-2. **Use `L` sparingly inside icons.** Limit `L` to 1–2 focal anchors per icon (e.g., sun core, handle grip, grounded lock base, Pause bars) so weight contrast reads as intentional rather than uneven.
-3. **One thickness per job.** Don't mix `S`, `M`, and `L` across equal peers (e.g., both legs of a checkmark or X, or all three rows of a menu).
-4. **Snap anchors to the grid (or `0.5u` half-steps).** Straight strokes and structural anchors sit on integer or `0.5u` coordinates; circular curves use `beadArc` dots distributed evenly along true arcs.
+1. **Stay inside the cell.** Even `L` (`88%`) preserves breathing room (`12%`) between adjacent cells so neighboring marks stay crisp.
+2. **Use `L` purposefully.** Reserve `L` for 1–2 genuine mass anchors per icon (grounded base, hero spine, fader cap, focal jewel) so hierarchy feels physical rather than uneven.
+3. **Snap structural anchors cleanly.** Align primary frames and centers to the `9×9` grid (or clean `0.5u` steps); center symmetric marks around `(4, 4)`.
 
 ---
 
-## 3. Icon Construction Grammar (v0.2)
+## 3. Icon Construction Grammar (v0.3)
 
-### 3.1 Silhouette First (24px Monochrome Test)
-- Every icon must be recognizable in silhouette at **`24px` in pure monochrome** (no accent color, no label).
-- **No primitive quota.** Never add decorative `S` flankers or swap in a `Diamond` just to showcase the kit (Pause is strictly 2 bars, not 4; Check has no stray corner sparkles).
-- **Protect defining negative space.** Never place sparks, dots, or accents inside an icon's identifying notch or opening (heart's top V-cleft, lock's shackle hole, arrow's inner chevron angle).
+### 3.1 Honest Layering (`S / M / L`)
+Use weight differences **only** when they represent real spatial depth, physical mass, or active/recessed hierarchy—never mix weights arbitrarily for decoration:
+- **Good depth layers:** `Folder` (`S` back tab · `M` front pocket · `L` grounded base), `Mail` (`S` inner fold · `M` body · `L` base), `Sound` (`S` rear → `M` cone → `L` front baffle), `Send` (`S` inner crease vs. `M` wings), `Check` (idle uniform `M` box receding uniformly to `S` behind the active `M` tick).
+- **Equal peers stay uniform:** All four sides of an empty checkbox (`Check`), both legs of a checkmark or mute `X`, and equal gear teeth always share one weight.
 
-### 3.2 Contour & Mass Rules
-- **Triangles, arrows, speaker cones, checkmarks:** Build along their **true outer contour** using connected straight/angled `Pill`s at uniform structural weight (`M`). Never approximate a triangle or speaker cone as parallel vertical equalizer slices, and never shrink arrowhead wings into disconnected `S` specks.
-- **Curved hardware & radiating signals:** Arches (padlock shackle, bell dome, pin head), lobes (heart), and radiating waves (sound) use smooth **`beadArc`** curves rather than flat orthogonal boxes or straight bars.
-- **Body vs. wire contrast:** In compound objects (like a padlock), separate the lighter curved shackle from a wider, grounded body so the icon never flattens into symmetric stacked boxes.
+### 3.2 Solid Curves (`Ring` & `Arc`) vs. Abstract Rhythm (`Dot`)
+- **Tangible physical curves stay smooth.** Lenses (`Camera`), heads & shoulders (`User`), gear hubs (`Settings`), metal shackles (`Lock`), and heart lobes (`Heart`) use smooth `Ring`s and curved `Arc` pills—never scattered dot outlines that make solid objects look fragile.
+- **Abstract, rhythmic, or discrete elements use `Dot`s.** Sound waves (`Sound`), perforated bin ribs (`Trash`), motion trails (`Arrow`, `Send`, `Lock` open), ceramic glints (`Heart`, `Search`), sparks (`Star`), and LED/unread dots (`Play`, `Mail`) naturally read as discrete dots.
 
-### 3.3 Primitive Discipline
-- **`Ring`:** Max 1–3 hollow cavity/status marks per icon (open keyhole, unlit center, closed-eye pupil). **Never** chain `Ring`s into an outer contour (breaks Gestalt closure).
-- **`Diamond`:** Use as a focal jewel, alert dot, or center node—**never** as a substitute for a directional arrowhead or triangle tip without full structural chevron wings.
-- **`S` (Fine):** Use for genuine secondary structure (slider tracks, inactive frames, rain, back sheet), never as confetti around an already-complete glyph.
+### 3.3 Vertex Integrity & Silhouette Clarity (24px Monochrome Test)
+- Every icon must read instantly at **`24px` in pure monochrome** (no accent color, no label).
+- **Never replace a primary geometric apex with a `Diamond`.** Directional tips and peaks (`Arrow` chevron, `Play` triangle, `Send` nose, `Home` roof) stay crisp and pointed.
+- **No forced fills or primitive quotas.** Never stuff patchy stripes/dots inside an outline to simulate a solid vector fill (`Heart`, `Star`, `Bookmark`), and never add extra flanker bars to minimal symbols (`Pause` stays strictly two `L` bars).
 
-### 3.4 State-Pair Continuity (Idle ↔ Active)
-Every stateful icon follows one of four clear transformation archetypes so both states read unmistakably before and after toggling:
-1. **Container-preserved fill/mark** (`check`, `heart`, `copy`): The outer silhouette stays visible in both states; idle clearly reads as empty/unmarked (empty checkbox, crisp outline heart), and active fills or marks inside it.
-2. **Anchored mechanical shift** (`lock`, `sliders`, `eye`): The main body stays grounded while the moving mechanism shifts (shackle lifts & swings open, fader caps slide, lid closes).
-3. **Anchored signal toggle** (`sound`, `bell`): The emitter silhouette stays intact (speaker cone, bell body) while emitted signals switch to a mute X or slash.
-4. **Canonical symbol swap** (`play` ↔ `pause`, `menu` ↔ `close`): Both states are independently universal symbols (`▶` ↔ `||`, `≡` ↔ `×`).
+### 3.4 Meaningful `Ring ↔ Diamond` Details & State Pairs
+Place `Ring` (open / empty / unlit) and `Diamond` (sealed / active / spark) where a real micro-detail belongs so toggling rewards attention without fighting the silhouette:
+- **Wax seal / punch-hole / core jewel (`Ring ↔ Diamond`):** `Mail`, `Bookmark`, `Heart`, `Star`, `Settings`, `Home`, `Lock` (keyhole flips `Diamond → Ring` when unlocked).
+- **Active event (`Diamond`):** `Camera` flash, `User` online badge, `Folder` peeking file, `Trash` dropping item, `Search` target core, `Send` spark trail.
+- **State-pair archetypes:**
+  1. *Anchored detail shift* (`Mail`, `Heart`, `Star`, `Bookmark`, `Home`, `Camera`, `User`, `Settings`)
+  2. *Anchored mechanical shift* (`Lock`, `Folder`, `Trash`, `Sliders`, `Arrow`, `Send`)
+  3. *Container-receded mark* (`Check`, `Search`)
+  4. *Signal / symbol swap* (`Sound`, `Play` ↔ `Pause`)
 
 ---
 
 ## 4. Open Axes to Iterate
 
-These choices remain unlocked for exploration across prototypes:
-
-- **Matrix Backdrop:** Faint unlit `9×9` grid dots (`opacity: 0.12–0.22`) can be shown for a hardware/pegboard readout or hidden for cleaner floating marks.
-- **Vibe / Theme Direction:** See [`moods.json`](./moods.json) and [`tokens.css`](./tokens.css) for ten starting directions (`ceramic-pop` is the current active showcase mood).
-- **Typography & Container Radii:** Paired per mood; containers should either echo pill softness or create deliberate contrast with crisp editorial corners.
-- **Motion Curves & Reduced Motion:** State changes use damped springs (or crisp ease-out per mood); hover uses grid-staggered wave pulses; `prefers-reduced-motion: reduce` snaps state changes immediately and stops continuous loops.
+- **Matrix Backdrop:** Faint unlit `9×9` grid dots (`opacity: 0.12–0.22`) can be shown for a hardware/pegboard feel or hidden for cleaner floating marks.
+- **Vibe / Theme Direction:** See [`moods.json`](./moods.json) and [`tokens.css`](./tokens.css) for ten directions (`ceramic-pop` is the active showcase mood).
+- **Typography, Container Radii & Motion:** Tuned per mood; state changes use damped springs (or crisp ease-out) and snap immediately under `prefers-reduced-motion: reduce`.
 
 ---
 
 ## 5. Folder & Code Architecture
 
-This repository separates **copyable standalone gallery entries** (`elements/<id>/`) from **reusable style systems** (`styles/<style-id>/`):
-
 ```text
 styles/
   dot-pill/
-    GUIDELINE.md     # v0.2 rules: 9×9 grid, primitives, icon grammar & open axes
+    GUIDELINE.md     # v0.3 rules: 9×9 grid, primitives, layered icon grammar & open axes
     tokens.css       # shared S/M/L geometric tokens + [data-dp-mood] presets
     moods.json       # structured metadata for inspiration directions
-    primitives.js    # zero-dependency SVG/grid math helper (Dot, Pill, Ring, Diamond, beadArc)
+    primitives.js    # zero-dependency SVG/grid math helper (Dot, Pill, Arc, Ring, Diamond, beadArc)
 ```
 
 ### How Pieces Graduate to `elements/`
 1. Explore and iterate icons, controls, and blocks using `styles/dot-pill/` as the design & token reference.
-2. Once a specific component is approved for the gallery, extract it into its own self-contained `elements/<id>/` folder (plain React + prefixed CSS, or HTML + CSS) with zero runtime imports from `styles/`, so copied element sources stay completely standalone.
-3. Register approved entries in `collection.json` and `llm.txt`, then verify with `npm run validate`, `npm test`, and `npm run build`.
+2. Once approved for the gallery, extract into a self-contained `elements/<id>/` folder (plain React + prefixed CSS, or HTML + CSS) with zero runtime imports from `styles/`.
+3. Register entries in `collection.json` and `llm.txt`, then verify with `npm run validate`, `npm test`, and `npm run build`.

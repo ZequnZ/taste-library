@@ -10,10 +10,11 @@ const gy = r => r * PITCH + PITCH / 2;
 
 const Dot = (c, r, w = 'M', accent = false) => ({ kind: 'dot', c1: c, r1: r, c2: c, r2: r, w, accent });
 const Pill = (c1, r1, c2, r2, w = 'M', accent = false) => ({ kind: 'pill', c1, r1, c2, r2, w, accent });
-const Ring = (c, r, w = 'M', accent = false) => ({ kind: 'ring', c1: c, r1: r, c2: c, r2: r, w, accent });
+const Ring = (c, r, w = 'M', accent = false, radius = null) => ({ kind: 'ring', c1: c, r1: r, c2: c, r2: r, w, accent, radius });
+const Arc = (cx, cy, radius, startDeg, endDeg, w = 'M', accent = false) => ({ kind: 'arc', cx, cy, radius, startDeg, endDeg, w, accent });
 const Diamond = (c, r, w = 'M', accent = true) => ({ kind: 'diamond', c1: c, r1: r, c2: c, r2: r, w, accent });
 
-function beadArc(cx, cy, radius, startDeg, endDeg, count, weight = () => 'M', accent = () => false) {
+function beadArc(cx, cy, radius, startDeg, endDeg, count, weight = 'M', accent = false) {
   const specs = [];
   for (let i = 0; i < count; i++) {
     const f = count === 1 ? 0.5 : i / (count - 1);
@@ -25,290 +26,411 @@ function beadArc(cx, cy, radius, startDeg, endDeg, count, weight = () => 'M', ac
   return specs;
 }
 
-const SPEAKER_CONE = [
-  Pill(0.5, 3, 0.5, 5, 'M'),
-  Pill(0.5, 3, 2, 3, 'M'),
-  Pill(0.5, 5, 2, 5, 'M'),
-  Pill(2, 3, 4, 1.5, 'M'),
-  Pill(2, 5, 4, 6.5, 'M'),
-  Pill(4, 1.5, 4, 6.5, 'M'),
-];
+function smoothHeart(accent = false, w = 'M') {
+  return [
+    Arc(2.35, 2.8, 1.65, 142, 354, w, accent),
+    Arc(5.65, 2.8, 1.65, 186, 398, w, accent),
+    Pill(1.05, 3.82, 4.0, 7.25, w, accent),
+    Pill(6.95, 3.82, 4.0, 7.25, w, accent),
+  ];
+}
 
-const LOCK_BODY = [
-  Pill(1, 4, 7, 4, 'M'),
-  Pill(1, 4, 1, 7.5, 'M'),
-  Pill(7, 4, 7, 7.5, 'M'),
-  Pill(1.5, 7.5, 6.5, 7.5, 'L'),
-];
+function starShell(accent = false, w = 'M') {
+  const cx = 4;
+  const cy = 4.2;
+  const R = 3.5;
+  const r = 1.5;
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = ((-90 + i * 36) * Math.PI) / 180;
+    const radLen = i % 2 === 0 ? R : r;
+    pts.push([cx + Math.cos(rad) * radLen, cy + Math.sin(rad) * radLen]);
+  }
+  const pills = [];
+  for (let i = 0; i < 10; i++) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[(i + 1) % 10];
+    pills.push(Pill(x1, y1, x2, y2, w, accent));
+  }
+  return pills;
+}
 
-const heartOutline = accent => [
-  ...beadArc(2.25, 2.8, 1.65, 145, 340, 6, 'M', accent),
-  ...beadArc(5.75, 2.8, 1.65, 200, 395, 6, 'M', accent),
-  Dot(4, 2.75, 'M', accent),
-  Pill(0.95, 3.75, 4, 7.4, 'M', accent),
-  Pill(7.05, 3.75, 4, 7.4, 'M', accent),
-];
+function gearTeeth(rotOffsetDeg, accent = false) {
+  const specs = [];
+  for (let i = 0; i < 8; i++) {
+    const rad = ((rotOffsetDeg + i * 45) * Math.PI) / 180;
+    specs.push(
+      Pill(4 + Math.cos(rad) * 2.25, 4 + Math.sin(rad) * 2.25, 4 + Math.cos(rad) * 3.15, 4 + Math.sin(rad) * 3.15, 'M', accent),
+    );
+  }
+  return specs;
+}
 
 export const DOT_PILL_ICONS = {
-  play: {
-    label: 'Play',
-    activeLabel: 'Pause',
+  home: {
+    label: 'Home',
+    activeLabel: 'Here',
     idle: [
-      Pill(2, 1, 2, 7, 'M'),
-      Pill(2, 1, 7, 4, 'M'),
-      Pill(2, 7, 7, 4, 'M'),
-      Dot(3.8, 4, 'L', true),
+      Pill(0.7, 4.1, 4.0, 1.1, 'M'),
+      Pill(7.3, 4.1, 4.0, 1.1, 'M'),
+      Pill(1.7, 4.2, 1.7, 7.3, 'M'),
+      Pill(6.3, 4.2, 6.3, 7.3, 'M'),
+      Pill(1.0, 7.4, 7.0, 7.4, 'S'),
+      Ring(4.0, 3.3, 'M'),
+      Pill(4.0, 5.4, 4.0, 7.2, 'M', true),
     ],
     active: [
-      Pill(2.5, 1.5, 2.5, 6.5, 'L'),
-      Pill(5.5, 1.5, 5.5, 6.5, 'L', true),
-    ],
-  },
-  sound: {
-    label: 'Sound',
-    activeLabel: 'Muted',
-    idle: [
-      ...SPEAKER_CONE,
-      ...beadArc(4.2, 4, 1.85, -42, 42, 3, 'M', true),
-      ...beadArc(4.2, 4, 3.45, -46, 46, 5, i => (i === 0 || i === 4 ? 'S' : 'M'), true),
-    ],
-    active: [
-      ...SPEAKER_CONE,
-      Pill(5.5, 3, 7.5, 5, 'M', true),
-      Pill(7.5, 3, 5.5, 5, 'M', true),
-    ],
-  },
-  theme: {
-    label: 'Sun',
-    activeLabel: 'Moon',
-    idle: [
-      Dot(4, 4, 'L', true),
-      Pill(4, 0.8, 4, 2.0, 'M'), Pill(4, 6.0, 4, 7.2, 'M'),
-      Pill(0.8, 4, 2.0, 4, 'M'), Pill(6.0, 4, 7.2, 4, 'M'),
-      Pill(1.6, 1.6, 2.3, 2.3, 'S'), Pill(6.4, 1.6, 5.7, 2.3, 'S'),
-      Pill(1.6, 6.4, 2.3, 5.7, 'S'), Pill(6.4, 6.4, 5.7, 5.7, 'S'),
-    ],
-    active: [
-      ...beadArc(4.4, 4, 2.9, 108, 252, 9, i => (i === 0 || i === 8 ? 'S' : i >= 3 && i <= 5 ? 'L' : 'M')),
-      Pill(6.4, 1.6, 6.4, 3.2, 'S', true),
-      Pill(5.6, 2.4, 7.2, 2.4, 'S', true),
-      Dot(6.0, 5.8, 'S', true),
+      Pill(0.7, 4.1, 4.0, 1.1, 'M', true),
+      Pill(7.3, 4.1, 4.0, 1.1, 'M', true),
+      Pill(1.7, 4.2, 1.7, 7.3, 'M'),
+      Pill(6.3, 4.2, 6.3, 7.3, 'M'),
+      Pill(1.0, 7.4, 7.0, 7.4, 'S'),
+      Diamond(4.0, 3.3, 'M', true),
+      Pill(4.0, 5.4, 4.0, 7.2, 'L', true),
     ],
   },
   search: {
     label: 'Search',
     activeLabel: 'Target',
     idle: [
-      ...beadArc(3.3, 3.3, 2.35, -90, 240, 12, 'M'),
-      Pill(5.3, 5.3, 7.6, 7.6, 'L', true),
+      Ring(3.3, 3.3, 'M', false, 2.15),
+      Dot(2.2, 2.3, 'S'),
+      Pill(5.05, 5.05, 7.35, 7.35, 'L', true),
     ],
     active: [
-      ...beadArc(3.3, 3.3, 2.35, -90, 240, 12, 'M'),
-      Dot(3.3, 1.9, 'S', true), Dot(3.3, 4.7, 'S', true),
-      Dot(1.9, 3.3, 'S', true), Dot(4.7, 3.3, 'S', true),
+      Ring(3.3, 3.3, 'M', false, 2.15),
+      Dot(3.3, 1.85, 'S', true),
+      Dot(3.3, 4.75, 'S', true),
+      Dot(1.85, 3.3, 'S', true),
+      Dot(4.75, 3.3, 'S', true),
       Diamond(3.3, 3.3, 'M', true),
-      Pill(5.3, 5.3, 7.6, 7.6, 'L'),
+      Pill(5.05, 5.05, 7.35, 7.35, 'L'),
     ],
   },
-  menu: {
-    label: 'Menu',
-    activeLabel: 'Close',
-    idle: [
-      Dot(1, 2, 'M'), Pill(3, 2, 7, 2, 'M'),
-      Dot(1, 4, 'M', true), Pill(3, 4, 7, 4, 'M', true),
-      Dot(1, 6, 'M'), Pill(3, 6, 7, 6, 'M'),
-    ],
-    active: [
-      Pill(1.5, 1.5, 3, 3, 'M'), Pill(6.5, 1.5, 5, 3, 'M'),
-      Diamond(4, 4, 'M', true),
-      Pill(1.5, 6.5, 3, 5, 'M'), Pill(6.5, 6.5, 5, 5, 'M'),
-    ],
-  },
-  lock: {
-    label: 'Locked',
+  folder: {
+    label: 'Folder',
     activeLabel: 'Open',
     idle: [
-      ...beadArc(4, 2.5, 1.5, 180, 360, 6, 'M'),
-      Pill(2.5, 2.5, 2.5, 4, 'M'),
-      Pill(5.5, 2.5, 5.5, 4, 'M'),
-      ...LOCK_BODY,
-      Dot(4, 5.4, 'M', true),
-      Pill(4, 6.1, 4, 6.7, 'S', true),
+      Pill(0.8, 1.6, 3.3, 1.6, 'S'),
+      Pill(3.3, 1.6, 4.2, 2.6, 'S'),
+      Pill(4.2, 2.6, 7.2, 2.6, 'S'),
+      Pill(0.8, 1.8, 0.8, 6.9, 'M'),
+      Pill(7.2, 2.8, 7.2, 6.9, 'M'),
+      Pill(1.0, 7.0, 7.0, 7.0, 'L'),
+      Dot(2.2, 4.6, 'S', true),
+      Pill(3.2, 4.6, 5.4, 4.6, 'S'),
     ],
     active: [
-      ...beadArc(6.75, 2.0, 1.25, 180, 345, 6, 'M', true),
-      Pill(5.5, 2.0, 5.5, 4, 'M', true),
-      ...LOCK_BODY,
-      Ring(4, 5.6, 'M', true),
+      Pill(0.8, 1.6, 3.3, 1.6, 'S'),
+      Pill(3.3, 1.6, 4.2, 2.6, 'S'),
+      Pill(0.8, 1.8, 0.8, 6.9, 'S'),
+      Diamond(5.4, 2.3, 'M', true),
+      Pill(0.9, 7.0, 6.8, 7.0, 'L', true),
+      Pill(0.9, 7.0, 1.9, 4.1, 'M', true),
+      Pill(1.9, 4.1, 7.6, 4.1, 'M', true),
+      Pill(7.6, 4.1, 6.8, 7.0, 'M', true),
+    ],
+  },
+  mail: {
+    label: 'Mail',
+    activeLabel: 'Unread',
+    idle: [
+      Pill(0.7, 1.8, 7.3, 1.8, 'M'),
+      Pill(0.7, 1.8, 0.7, 6.7, 'M'),
+      Pill(7.3, 1.8, 7.3, 6.7, 'M'),
+      Pill(0.9, 6.7, 7.1, 6.7, 'L'),
+      Pill(1.1, 2.2, 3.5, 4.2, 'S'),
+      Pill(6.9, 2.2, 4.5, 4.2, 'S'),
+      Ring(4.0, 4.6, 'M'),
+    ],
+    active: [
+      Pill(0.7, 1.8, 5.2, 1.8, 'M'),
+      Pill(0.7, 1.8, 0.7, 6.7, 'M'),
+      Pill(7.3, 3.7, 7.3, 6.7, 'M'),
+      Pill(0.9, 6.7, 7.1, 6.7, 'L'),
+      Pill(1.1, 2.2, 3.5, 4.2, 'S'),
+      Pill(5.8, 3.1, 4.5, 4.2, 'S'),
+      Diamond(4.0, 4.6, 'M', true),
+      Dot(7.0, 1.7, 'L', true),
+    ],
+  },
+  camera: {
+    label: 'Camera',
+    activeLabel: 'Flash',
+    idle: [
+      Pill(3.0, 1.5, 5.0, 1.5, 'L'),
+      Pill(0.8, 2.6, 7.2, 2.6, 'M'),
+      Pill(0.8, 2.6, 0.8, 7.0, 'M'),
+      Pill(7.2, 2.6, 7.2, 7.0, 'M'),
+      Pill(1.0, 7.1, 7.0, 7.1, 'L'),
+      Ring(4.0, 4.85, 'M', false, 1.45),
+      Dot(4.0, 4.85, 'S', true),
+      Dot(6.1, 3.55, 'S'),
+    ],
+    active: [
+      Pill(3.0, 1.5, 5.0, 1.5, 'L', true),
+      Pill(0.8, 2.6, 7.2, 2.6, 'M'),
+      Pill(0.8, 2.6, 0.8, 7.0, 'M'),
+      Pill(7.2, 2.6, 7.2, 7.0, 'M'),
+      Pill(1.0, 7.1, 7.0, 7.1, 'L'),
+      Ring(4.0, 4.85, 'M', true, 1.45),
+      Dot(4.0, 4.85, 'M', true),
+      Diamond(7.1, 1.1, 'M', true),
+      Dot(6.1, 3.55, 'S', true),
+    ],
+  },
+  user: {
+    label: 'User',
+    activeLabel: 'Online',
+    idle: [
+      Ring(4.0, 2.4, 'M', false, 1.35),
+      Arc(4.0, 7.8, 2.95, 200, 340, 'M', false),
+      Pill(1.3, 7.4, 6.7, 7.4, 'S'),
+    ],
+    active: [
+      Ring(4.0, 2.4, 'M', false, 1.35),
+      Dot(4.0, 2.4, 'M', true),
+      Arc(4.0, 7.8, 2.95, 200, 340, 'M', false),
+      Pill(1.3, 7.4, 6.7, 7.4, 'M', true),
+      Diamond(7.1, 1.4, 'M', true),
+    ],
+  },
+  play: {
+    label: 'Play',
+    activeLabel: 'Pause',
+    idle: [
+      Pill(1.8, 1.3, 1.8, 6.7, 'L'),
+      Pill(1.9, 1.3, 7.0, 4.0, 'M'),
+      Pill(1.9, 6.7, 7.0, 4.0, 'M'),
+      Dot(3.7, 4.0, 'M', true),
+    ],
+    active: [
+      Pill(2.5, 1.4, 2.5, 6.6, 'L'),
+      Pill(5.5, 1.4, 5.5, 6.6, 'L', true),
+    ],
+  },
+  sound: {
+    label: 'Sound',
+    activeLabel: 'Muted',
+    idle: [
+      Pill(0.6, 3.1, 0.6, 4.9, 'S'),
+      Pill(0.6, 3.0, 2.0, 3.0, 'M'),
+      Pill(0.6, 5.0, 2.0, 5.0, 'M'),
+      Pill(2.0, 3.0, 3.9, 1.5, 'M'),
+      Pill(2.0, 5.0, 3.9, 6.5, 'M'),
+      Pill(4.0, 1.6, 4.0, 6.4, 'L'),
+      ...beadArc(4.2, 4.0, 1.85, -42, 42, 3, 'M', true),
+      Dot(6.7, 1.7, 'S', true),
+      Dot(7.35, 2.8, 'S', true),
+      Diamond(7.6, 4.0, 'M', true),
+      Dot(7.35, 5.2, 'S', true),
+      Dot(6.7, 6.3, 'S', true),
+    ],
+    active: [
+      Pill(0.6, 3.1, 0.6, 4.9, 'S'),
+      Pill(0.6, 3.0, 2.0, 3.0, 'M'),
+      Pill(0.6, 5.0, 2.0, 5.0, 'M'),
+      Pill(2.0, 3.0, 3.9, 1.5, 'M'),
+      Pill(2.0, 5.0, 3.9, 6.5, 'M'),
+      Pill(4.0, 1.6, 4.0, 6.4, 'M'),
+      Pill(5.5, 3.0, 7.5, 5.0, 'M', true),
+      Pill(7.5, 3.0, 5.5, 5.0, 'M', true),
     ],
   },
   sliders: {
     label: 'Sliders',
     activeLabel: 'Tuned',
     idle: [
-      Pill(1.5, 1, 1.5, 7, 'S'), Pill(4, 1, 4, 7, 'S'), Pill(6.5, 1, 6.5, 7, 'S'),
+      Pill(1.5, 1.0, 1.5, 7.0, 'S'),
+      Pill(4.0, 1.0, 4.0, 7.0, 'S'),
+      Pill(6.5, 1.0, 6.5, 7.0, 'S'),
       Pill(1.0, 2.5, 2.0, 2.5, 'L'),
       Pill(3.5, 5.5, 4.5, 5.5, 'L', true),
       Pill(6.0, 2.0, 7.0, 2.0, 'L'),
     ],
     active: [
-      Pill(1.5, 1, 1.5, 7, 'S'), Pill(4, 1, 4, 7, 'S'), Pill(6.5, 1, 6.5, 7, 'S'),
-      Pill(1.0, 6.0, 2.0, 6.0, 'L'),
-      Pill(3.5, 2.0, 4.5, 2.0, 'L', true),
-      Pill(6.0, 5.0, 7.0, 5.0, 'L'),
+      Pill(1.5, 1.0, 1.5, 7.0, 'S'),
+      Pill(4.0, 1.0, 4.0, 7.0, 'S'),
+      Pill(6.5, 1.0, 6.5, 7.0, 'S'),
+      Pill(1.0, 5.8, 2.0, 5.8, 'L'),
+      Pill(3.5, 2.2, 4.5, 2.2, 'L', true),
+      Pill(6.0, 4.8, 7.0, 4.8, 'L'),
     ],
   },
-  cloud: {
-    label: 'Clear',
-    activeLabel: 'Rain',
+  lock: {
+    label: 'Locked',
+    activeLabel: 'Open',
     idle: [
-      Pill(1.5, 6, 6.5, 6, 'M'),
-      ...beadArc(2.0, 4.9, 1.25, 145, 260, 4, 'M'),
-      ...beadArc(4.1, 3.7, 1.85, 195, 345, 6, i => (i === 2 || i === 3 ? 'L' : 'M')),
-      ...beadArc(6.3, 4.9, 1.25, 280, 395, 4, 'M'),
-      Dot(7.0, 1.5, 'L', true),
-      Dot(8.0, 0.7, 'S', true),
+      Arc(4.0, 2.4, 1.5, 180, 360, 'M', false),
+      Pill(2.5, 2.4, 2.5, 4.0, 'S'),
+      Pill(5.5, 2.4, 5.5, 4.0, 'S'),
+      Pill(1.2, 4.0, 6.8, 4.0, 'M'),
+      Pill(1.2, 4.0, 1.2, 7.4, 'M'),
+      Pill(6.8, 4.0, 6.8, 7.4, 'M'),
+      Pill(1.5, 7.5, 6.5, 7.5, 'L'),
+      Dot(2.2, 5.1, 'S'),
+      Diamond(4.0, 5.4, 'M', true),
+      Pill(4.0, 6.2, 4.0, 6.7, 'S', true),
     ],
     active: [
-      Pill(1.5, 5, 6.5, 5, 'M'),
-      ...beadArc(2.0, 3.9, 1.25, 145, 260, 4, 'M'),
-      ...beadArc(4.1, 2.7, 1.85, 195, 345, 6, i => (i === 2 || i === 3 ? 'L' : 'M')),
-      ...beadArc(6.3, 3.9, 1.25, 280, 395, 4, 'M'),
-      Pill(2.4, 6.5, 1.8, 7.8, 'S'),
-      Pill(4.3, 6.5, 3.7, 8.0, 'S', true),
-      Pill(6.2, 6.5, 5.6, 7.8, 'S'),
+      Arc(6.7, 2.0, 1.3, 180, 345, 'M', true),
+      Pill(5.4, 2.0, 5.4, 4.0, 'M', true),
+      Dot(2.5, 3.1, 'S', true),
+      Pill(1.2, 4.0, 6.8, 4.0, 'M'),
+      Pill(1.2, 4.0, 1.2, 7.4, 'M'),
+      Pill(6.8, 4.0, 6.8, 7.4, 'M'),
+      Pill(1.5, 7.5, 6.5, 7.5, 'L'),
+      Dot(2.2, 5.1, 'S'),
+      Ring(4.0, 5.6, 'M', true),
+    ],
+  },
+  settings: {
+    label: 'Settings',
+    activeLabel: 'Active',
+    idle: [
+      Ring(4.0, 4.0, 'M', false, 2.0),
+      ...gearTeeth(0, false),
+      Ring(4.0, 4.0, 'S', false, 0.72),
+    ],
+    active: [
+      Ring(4.0, 4.0, 'M', true, 2.0),
+      ...gearTeeth(22.5, true),
+      Diamond(4.0, 4.0, 'M', true),
+    ],
+  },
+  trash: {
+    label: 'Trash',
+    activeLabel: 'Open',
+    idle: [
+      Pill(3.2, 1.0, 4.8, 1.0, 'S'),
+      Pill(1.0, 2.1, 7.0, 2.1, 'M'),
+      Pill(1.8, 2.5, 2.2, 7.4, 'M'),
+      Pill(6.2, 2.5, 5.8, 7.4, 'M'),
+      Pill(2.3, 7.4, 5.7, 7.4, 'L'),
+      Dot(3.3, 3.8, 'S'),
+      Dot(3.3, 5.0, 'S'),
+      Dot(3.3, 6.1, 'S'),
+      Dot(4.7, 3.8, 'S'),
+      Dot(4.7, 5.0, 'S'),
+      Dot(4.7, 6.1, 'S'),
+    ],
+    active: [
+      Pill(3.0, 0.9, 4.7, 0.5, 'S', true),
+      Pill(1.2, 2.2, 7.0, 1.0, 'M', true),
+      Pill(1.8, 3.1, 2.2, 7.4, 'M'),
+      Pill(6.2, 3.1, 5.8, 7.4, 'M'),
+      Pill(2.3, 7.4, 5.7, 7.4, 'L'),
+      Diamond(4.0, 3.2, 'M', true),
+      Dot(3.3, 4.8, 'S', true),
+      Dot(3.3, 6.0, 'S', true),
+      Dot(4.7, 4.8, 'S', true),
+      Dot(4.7, 6.0, 'S', true),
     ],
   },
   heart: {
     label: 'Like',
     activeLabel: 'Liked',
-    idle: heartOutline(false),
+    idle: [
+      ...smoothHeart(false, 'M'),
+      Dot(2.2, 2.75, 'S'),
+      Ring(4.0, 4.4, 'M'),
+    ],
     active: [
-      ...heartOutline(true),
-      Dot(2.25, 2.9, 'L', true),
-      Dot(5.75, 2.9, 'L', true),
-      Pill(2.4, 4.1, 5.6, 4.1, 'L', true),
-      Pill(3.3, 5.2, 4.7, 5.2, 'L', true),
-      Dot(4, 6.2, 'M', true),
+      ...smoothHeart(true, 'M'),
+      Dot(2.2, 2.75, 'S', true),
+      Diamond(4.0, 4.3, 'L', true),
+      Dot(7.4, 1.1, 'S', true),
     ],
   },
-  bell: {
-    label: 'Alert',
-    activeLabel: 'Quiet',
+  star: {
+    label: 'Star',
+    activeLabel: 'Starred',
     idle: [
-      Dot(4, 1.1, 'S'),
-      ...beadArc(4, 4.8, 2.45, 185, 355, 9, i => (i === 4 ? 'L' : 'M')),
-      Pill(1.1, 5.8, 6.9, 5.8, 'M'),
-      Dot(4, 7.3, 'M', true),
-      Diamond(7.2, 1.6, 'M', true),
+      ...starShell(false, 'S'),
+      Ring(4.0, 4.3, 'M'),
     ],
     active: [
-      Dot(4, 1.1, 'S'),
-      ...beadArc(4, 4.8, 2.45, 185, 355, 9, 'M'),
-      Pill(1.1, 5.8, 6.9, 5.8, 'M'),
-      Ring(4, 7.3, 'M'),
-      Pill(1.2, 1.2, 6.8, 6.8, 'M', true),
+      ...starShell(true, 'M'),
+      Diamond(4.0, 4.3, 'L', true),
+      Dot(7.4, 1.2, 'S', true),
+      Dot(0.9, 7.2, 'S', true),
+    ],
+  },
+  bookmark: {
+    label: 'Bookmark',
+    activeLabel: 'Saved',
+    idle: [
+      Pill(2.0, 1.0, 6.0, 1.0, 'L'),
+      Pill(2.0, 1.2, 2.0, 7.3, 'M'),
+      Pill(6.0, 1.2, 6.0, 7.3, 'M'),
+      Pill(2.0, 7.3, 4.0, 5.5, 'M'),
+      Pill(6.0, 7.3, 4.0, 5.5, 'M'),
+      Ring(4.0, 3.3, 'M'),
+    ],
+    active: [
+      Pill(2.0, 1.0, 6.0, 1.0, 'L', true),
+      Pill(2.0, 1.2, 2.0, 7.3, 'M', true),
+      Pill(6.0, 1.2, 6.0, 7.3, 'M', true),
+      Pill(2.0, 7.3, 4.0, 5.5, 'M', true),
+      Pill(6.0, 7.3, 4.0, 5.5, 'M', true),
+      Diamond(4.0, 3.2, 'M', true),
+      Dot(4.0, 4.5, 'S', true),
     ],
   },
   check: {
     label: 'Check',
     activeLabel: 'Done',
     idle: [
-      Pill(2, 1, 6, 1, 'M'),
-      Pill(2, 7, 6, 7, 'M'),
-      Pill(1, 2, 1, 6, 'M'),
-      Pill(7, 2, 7, 6, 'M'),
+      Pill(2.0, 1.0, 6.0, 1.0, 'M'),
+      Pill(1.0, 2.0, 1.0, 6.0, 'M'),
+      Pill(2.0, 7.0, 6.0, 7.0, 'M'),
+      Pill(7.0, 2.0, 7.0, 6.0, 'M'),
     ],
     active: [
-      Pill(2, 1, 6, 1, 'S'),
-      Pill(2, 7, 6, 7, 'S'),
-      Pill(1, 2, 1, 6, 'S'),
-      Pill(7, 2, 7, 6, 'S'),
-      Pill(2.5, 4.3, 3.8, 5.6, 'M', true),
-      Pill(3.8, 5.6, 6.3, 2.6, 'M', true),
-    ],
-  },
-  copy: {
-    label: 'Copy',
-    activeLabel: 'Copied',
-    idle: [
-      Pill(1, 1, 5, 1, 'S'), Pill(1, 1, 1, 5, 'S'),
-      Pill(3, 3, 7, 3, 'M'), Pill(3, 3, 3, 7, 'M'),
-      Pill(7, 3, 7, 7, 'M'), Pill(3, 7, 7, 7, 'M'),
-      Diamond(5, 5, 'M', true),
-    ],
-    active: [
-      Pill(1, 1, 5, 1, 'S', true), Pill(1, 1, 1, 5, 'S', true),
-      Pill(3, 3, 7, 3, 'M'), Pill(3, 3, 3, 7, 'M'),
-      Pill(7, 3, 7, 7, 'M'), Pill(3, 7, 7, 7, 'M'),
-      Pill(4.1, 5.1, 4.8, 5.8, 'S', true),
-      Pill(4.8, 5.8, 6.1, 4.2, 'S', true),
+      Pill(2.0, 1.0, 6.0, 1.0, 'S'),
+      Pill(1.0, 2.0, 1.0, 6.0, 'S'),
+      Pill(2.0, 7.0, 6.0, 7.0, 'S'),
+      Pill(7.0, 2.0, 7.0, 6.0, 'S'),
+      Pill(2.4, 4.3, 3.7, 5.6, 'M', true),
+      Pill(3.7, 5.6, 6.2, 2.6, 'M', true),
     ],
   },
   arrow: {
     label: 'Arrow',
     activeLabel: 'Go',
     idle: [
-      Pill(1, 4, 6.5, 4, 'M'),
-      Pill(4.5, 1.5, 7, 4, 'M', true),
-      Pill(4.5, 6.5, 7, 4, 'M', true),
+      Dot(0.8, 4.0, 'S'),
+      Pill(2.1, 4.0, 6.6, 4.0, 'M'),
+      Pill(4.6, 1.6, 7.0, 4.0, 'M', true),
+      Pill(4.6, 6.4, 7.0, 4.0, 'M', true),
     ],
     active: [
-      Dot(0.5, 4, 'S', true),
-      Pill(2, 4, 7.5, 4, 'M', true),
-      Pill(5.5, 1.5, 8, 4, 'M', true),
-      Pill(5.5, 6.5, 8, 4, 'M', true),
+      Dot(0.5, 4.0, 'S', true),
+      Dot(1.7, 4.0, 'M', true),
+      Pill(3.0, 4.0, 7.5, 4.0, 'L', true),
+      Pill(5.5, 1.6, 7.9, 4.0, 'M', true),
+      Pill(5.5, 6.4, 7.9, 4.0, 'M', true),
     ],
   },
-  eye: {
-    label: 'Show',
-    activeLabel: 'Hide',
+  send: {
+    label: 'Send',
+    activeLabel: 'Sent',
     idle: [
-      ...beadArc(4, 7.1, 4.7, -134, -46, 9, i => (i === 0 || i === 8 ? 'S' : 'M')),
-      ...beadArc(4, 0.9, 4.7, 50, 130, 7, i => (i === 0 || i === 6 ? 'S' : 'M')),
-      Dot(4, 4, 'L', true),
+      Pill(0.9, 3.6, 7.3, 1.1, 'M'),
+      Pill(7.3, 1.1, 4.8, 7.5, 'M'),
+      Pill(0.9, 3.6, 3.8, 4.6, 'M'),
+      Pill(4.8, 7.5, 3.8, 4.6, 'M'),
+      Pill(3.8, 4.6, 6.6, 1.8, 'S', true),
     ],
     active: [
-      ...beadArc(4, 0.9, 4.7, 46, 134, 9, i => (i === 0 || i === 8 ? 'S' : 'M')),
-      Ring(4, 4, 'M'),
-      Pill(1.2, 6.8, 6.8, 1.2, 'M', true),
-    ],
-  },
-  refresh: {
-    label: 'Sync',
-    activeLabel: 'Synced',
-    idle: [
-      ...beadArc(4, 4, 2.9, -160, -35, 7, i => (i < 2 ? 'S' : 'M'), i => i === 6),
-      Pill(5.8, 2.4, 6.8, 2.6, 'S', true),
-      Pill(6.6, 1.4, 6.8, 2.6, 'S', true),
-      ...beadArc(4, 4, 2.9, 20, 145, 7, i => (i < 2 ? 'S' : 'M'), i => i === 6),
-      Pill(2.2, 5.6, 1.2, 5.4, 'S', true),
-      Pill(1.4, 6.6, 1.2, 5.4, 'S', true),
-      Ring(4, 4, 'M'),
-    ],
-    active: [
-      ...beadArc(4, 4, 2.9, -90, 240, 12, 'S'),
-      Pill(2.4, 4.2, 3.6, 5.4, 'M', true),
-      Pill(3.6, 5.4, 5.8, 2.8, 'M', true),
-    ],
-  },
-  pin: {
-    label: 'Pin',
-    activeLabel: 'Pinned',
-    idle: [
-      ...beadArc(4, 3.0, 2.25, 165, 375, 9, i => (i === 4 ? 'L' : i === 0 || i === 8 ? 'S' : 'M')),
-      Pill(1.9, 3.9, 4, 6.9, 'M'),
-      Pill(6.1, 3.9, 4, 6.9, 'M'),
-      Ring(4, 3.0, 'M', true),
-      Pill(2.5, 7.8, 5.5, 7.8, 'S'),
-    ],
-    active: [
-      ...beadArc(4, 3.3, 2.25, 165, 375, 9, i => (i === 4 ? 'L' : i === 0 || i === 8 ? 'S' : 'M'), () => true),
-      Pill(1.9, 4.2, 4, 7.2, 'M', true),
-      Pill(6.1, 4.2, 4, 7.2, 'M', true),
-      Dot(4, 3.3, 'L', true),
-      Diamond(4, 7.3, 'M', true),
-      Dot(1.6, 7.6, 'S', true), Dot(6.4, 7.6, 'S', true),
+      Pill(1.7, 3.0, 7.6, 0.8, 'M', true),
+      Pill(7.6, 0.8, 5.3, 6.7, 'M', true),
+      Pill(1.7, 3.0, 4.3, 3.9, 'M', true),
+      Pill(5.3, 6.7, 4.3, 3.9, 'M', true),
+      Pill(4.3, 3.9, 6.9, 1.4, 'S', true),
+      Dot(0.7, 7.4, 'S', true),
+      Dot(1.8, 6.3, 'M', true),
+      Diamond(3.0, 5.1, 'S', true),
     ],
   },
 };
@@ -321,6 +443,40 @@ for (let r = 0; r < GRID; r++) {
 }
 
 function renderPrimitive(sp, index) {
+  const th = WEIGHTS[sp.w] ?? WEIGHTS.M;
+  const accentClass = sp.accent ? ' dot-pill-icon-accent' : '';
+  const fineClass = sp.w === 'S' ? ' dot-pill-icon-fine' : '';
+
+  if (sp.kind === 'arc') {
+    const cx = gx(sp.cx);
+    const cy = gy(sp.cy);
+    const r = sp.radius * PITCH;
+    const sRad = (sp.startDeg * Math.PI) / 180;
+    const eRad = (sp.endDeg * Math.PI) / 180;
+    const x1 = Math.cos(sRad) * r;
+    const y1 = Math.sin(sRad) * r;
+    const x2 = Math.cos(eRad) * r;
+    const y2 = Math.sin(eRad) * r;
+    const sweep = sp.endDeg - sp.startDeg;
+    const largeArc = Math.abs(sweep) > 180 ? 1 : 0;
+    const sweepFlag = sweep >= 0 ? 1 : 0;
+    const d = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${largeArc} ${sweepFlag} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+    return (
+      <g key={index} transform={`translate(${cx.toFixed(2)} ${cy.toFixed(2)})`}>
+        <g
+          className={`dot-pill-icon-pop${sp.accent ? ' dot-pill-icon-focal' : ''}`}
+          style={{ '--dot-pill-icon-i': index }}
+        >
+          <path
+            className={`dot-pill-icon-arc${accentClass}${fineClass}`}
+            d={d}
+            strokeWidth={th}
+          />
+        </g>
+      </g>
+    );
+  }
+
   const x1 = gx(sp.c1);
   const y1 = gy(sp.r1);
   const x2 = gx(sp.c2);
@@ -329,9 +485,6 @@ function renderPrimitive(sp, index) {
   const my = (y1 + y2) / 2;
   const len = Math.hypot(x2 - x1, y2 - y1);
   const rot = len > 0.01 ? (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI : 0;
-  const th = WEIGHTS[sp.w] ?? WEIGHTS.M;
-  const accentClass = sp.accent ? ' dot-pill-icon-accent' : '';
-  const fineClass = sp.w === 'S' ? ' dot-pill-icon-fine' : '';
 
   let shape;
   if (sp.kind === 'pill') {
@@ -348,16 +501,18 @@ function renderPrimitive(sp, index) {
       />
     );
   } else if (sp.kind === 'ring') {
+    const sized = sp.radius != null;
     shape = (
       <circle
-        className={`dot-pill-icon-ring${accentClass}`}
+        className={`dot-pill-icon-ring${accentClass}${fineClass}`}
         cx={0}
         cy={0}
-        r={Math.max(0.85, (th - 1.25) / 2)}
+        r={sized ? sp.radius * PITCH : Math.max(0.85, (th - 1.25) / 2)}
+        style={sized ? { strokeWidth: th } : undefined}
       />
     );
   } else if (sp.kind === 'diamond') {
-    const s = sp.w === 'L' ? 3.25 : sp.w === 'S' ? 1.65 : 2.45;
+    const s = sp.w === 'L' ? 3.3 : sp.w === 'S' ? 1.8 : 2.55;
     shape = (
       <rect
         className={`dot-pill-icon-shape dot-pill-icon-diamond${accentClass}`}

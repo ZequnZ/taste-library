@@ -1,5 +1,5 @@
-// Zero-dependency grid & primitive math for the Dot & Pill v0.2 system (9x9 default grid).
-// Keeps every Dot (S/M/L), Pill (S/M/L), Ring, and Diamond aligned to one pitch.
+// Zero-dependency grid & primitive math for the Dot & Pill v0.3 system (9x9 default grid).
+// Keeps every Dot, Pill (straight or curved Arc), Ring, and Diamond aligned to one pitch.
 
 export const DEFAULT_GRID = 9;
 export const DEFAULT_PITCH = 5;
@@ -39,12 +39,24 @@ export const Pill = (c1, r1, c2, r2, weight = 'M', accent = false) => ({
   accent: Boolean(accent),
 });
 
-export const Ring = (c, r, weight = 'M', accent = false) => ({
+export const Ring = (c, r, weight = 'M', accent = false, radius = null) => ({
   kind: 'ring',
   c1: c,
   r1: r,
   c2: c,
   r2: r,
+  weight,
+  accent: Boolean(accent),
+  radius,
+});
+
+export const Arc = (cx, cy, radius, startDeg, endDeg, weight = 'M', accent = false) => ({
+  kind: 'arc',
+  cx,
+  cy,
+  radius,
+  startDeg,
+  endDeg,
   weight,
   accent: Boolean(accent),
 });
@@ -59,9 +71,25 @@ export const Diamond = (c, r, weight = 'M', accent = true) => ({
   accent: Boolean(accent),
 });
 
+export function arcPath(spec, pitch = DEFAULT_PITCH) {
+  const cx = cellCenter(spec.cx, pitch);
+  const cy = cellCenter(spec.cy, pitch);
+  const r = spec.radius * pitch;
+  const sRad = (spec.startDeg * Math.PI) / 180;
+  const eRad = (spec.endDeg * Math.PI) / 180;
+  const x1 = cx + Math.cos(sRad) * r;
+  const y1 = cy + Math.sin(sRad) * r;
+  const x2 = cx + Math.cos(eRad) * r;
+  const y2 = cy + Math.sin(eRad) * r;
+  const sweep = spec.endDeg - spec.startDeg;
+  const largeArc = Math.abs(sweep) > 180 ? 1 : 0;
+  const sweepFlag = sweep >= 0 ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${largeArc} ${sweepFlag} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
 /**
- * Generates Dot specs distributed evenly along a circular arc (in grid-cell units),
- * allowing curved silhouettes to remain tactile dots while straight strokes use Pills.
+ * Generates Dot specs distributed evenly along a circular arc (in grid-cell units)
+ * for abstract radiating signals (such as sound waves).
  */
 export function beadArc({
   cx,

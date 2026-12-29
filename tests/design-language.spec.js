@@ -18,7 +18,7 @@ test('homepage shows Design languages section and navigates to Dot & Pill Cerami
 
   await card.click();
   await expect(page.getByRole('heading', { level: 1, name: 'Dot & Pill' })).toBeVisible();
-  await expect(page.locator('.dl-icon-tile')).toHaveCount(16);
+  await expect(page.locator('.dl-icon-tile')).toHaveCount(18);
 
   // Ceramic Pop palette is applied to the showcase canvas.
   const bg = await page.locator('.dl-ceramic').evaluate(el => getComputedStyle(el).backgroundColor);
@@ -49,7 +49,7 @@ test('homepage shows Design languages section and navigates to Dot & Pill Cerami
 
   // Toggle all flips every icon active.
   await page.getByRole('button', { name: 'Toggle all' }).click();
-  await expect(page.locator('.dl-icon-tile button[aria-pressed="true"]')).toHaveCount(16);
+  await expect(page.locator('.dl-icon-tile button[aria-pressed="true"]')).toHaveCount(18);
 
   expect(errors).toEqual([]);
 });
@@ -70,9 +70,9 @@ test('dot-pill-icon detail page toggles, plays with controls, copies exact files
   await expect(previewBtn).toHaveAttribute('aria-pressed', 'false');
 
   // Playground icon selector changes rendered icon.
-  await page.locator('#playground-name').selectOption('cloud');
-  await expect(previewBtn).toHaveAttribute('aria-label', 'Clear');
-  await expect(page.locator('.playground-usage pre')).toContainText('name={"cloud"}');
+  await page.locator('#playground-name').selectOption('folder');
+  await expect(previewBtn).toHaveAttribute('aria-label', 'Folder');
+  await expect(page.locator('.playground-usage pre')).toContainText('name={"folder"}');
 
   // Hold active forces active state without losing local state on release.
   const hold = page.getByRole('button', { name: 'Hold active' });

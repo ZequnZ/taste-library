@@ -183,7 +183,7 @@
       "title": "Dot & Pill icon",
       "family": "components",
       "kind": "react",
-      "description": "Sixteen stateful 9×9 icons built from S/M/L dots, pills, rings and diamonds.",
+      "description": "Eighteen stateful 9×9 icons built from S/M/L dots, pills, rings and diamonds.",
       "related": ["orbit-theme-toggle", "line-beads"],
       "files": [
         "elements/dot-pill-icon/DotPillIcon.jsx",
@@ -198,22 +198,24 @@
             "type": "select",
             "default": "play",
             "options": [
+              { "label": "Home / Here", "value": "home" },
+              { "label": "Search / Target", "value": "search" },
+              { "label": "Folder / Open", "value": "folder" },
+              { "label": "Mail / Unread", "value": "mail" },
+              { "label": "Camera / Flash", "value": "camera" },
+              { "label": "User / Online", "value": "user" },
               { "label": "Play / Pause", "value": "play" },
               { "label": "Sound / Muted", "value": "sound" },
-              { "label": "Sun / Moon", "value": "theme" },
-              { "label": "Search / Target", "value": "search" },
-              { "label": "Menu / Close", "value": "menu" },
-              { "label": "Lock / Open", "value": "lock" },
               { "label": "Sliders / Tuned", "value": "sliders" },
-              { "label": "Cloud / Rain", "value": "cloud" },
-              { "label": "Heart / Liked", "value": "heart" },
-              { "label": "Bell / Quiet", "value": "bell" },
+              { "label": "Locked / Open", "value": "lock" },
+              { "label": "Settings / Active", "value": "settings" },
+              { "label": "Trash / Open", "value": "trash" },
+              { "label": "Like / Liked", "value": "heart" },
+              { "label": "Star / Starred", "value": "star" },
+              { "label": "Bookmark / Saved", "value": "bookmark" },
               { "label": "Check / Done", "value": "check" },
-              { "label": "Copy / Copied", "value": "copy" },
               { "label": "Arrow / Go", "value": "arrow" },
-              { "label": "Eye / Hide", "value": "eye" },
-              { "label": "Sync / Synced", "value": "refresh" },
-              { "label": "Pin / Pinned", "value": "pin" }
+              { "label": "Send / Sent", "value": "send" }
             ]
           },
           { "name": "size", "label": "Size", "type": "range", "default": 48, "min": 24, "max": 72, "step": 4, "unit": "px" },
@@ -228,7 +230,7 @@
       },
       "origin": {
         "source": "Author-guided Dot & Pill design language exploration.",
-        "context": "First 16-icon pack built on the S/M/L dot, pill, ring and diamond primitive kit.",
+        "context": "Core 18-icon pack built on the v0.3 layered S/M/L dot, pill, ring and diamond system.",
         "permission": "Author's own material; reuse authorized for this library."
       }
     }

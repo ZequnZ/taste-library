@@ -57,11 +57,18 @@
   stroke-width: 1.25;
 }
 
+.dot-pill-icon-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
 .dot-pill-icon-accent {
   fill: var(--accent, #b88343);
 }
 
-.dot-pill-icon-ring.dot-pill-icon-accent {
+.dot-pill-icon-ring.dot-pill-icon-accent,
+.dot-pill-icon-arc.dot-pill-icon-accent {
   fill: none;
   stroke: var(--accent, #b88343);
 }

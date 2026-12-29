@@ -229,6 +229,9 @@ pre { margin: 0; padding: 16px; background: var(--surface); font: 12.5px/1.6 ui-
 .dl-pill-btn:hover { border-color: var(--accent); }
 .dl-pill-btn.is-selected { border-color: var(--accent); background: var(--accent); color: var(--dl-accent-ink); }
 .dl-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: 10px; }
+@media (min-width: 900px) {
+  .dl-icon-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 .dl-icon-tile { display: grid; gap: 8px; padding: 12px 10px 10px; border: 2px solid var(--dl-border); border-radius: 16px; background: var(--dl-bg); transition: border-color .18s; min-width: 0; }
 .dl-icon-tile.is-selected { border-color: var(--accent); }
 .dl-icon-stage { display: grid; place-items: center; min-height: 68px; border-radius: 12px; background: var(--dl-surface); }

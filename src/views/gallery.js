@@ -18,9 +18,9 @@ export function renderGallery(app, addCleanup) {
             <span class="language-meta">
               <span class="language-title-row">
                 <span class="card-title">Dot &amp; Pill</span>
-                <span class="language-badge">v0.2 · Ceramic Pop</span>
+                <span class="language-badge">v0.3 · Ceramic Pop</span>
               </span>
-              <span class="card-text">Visual grammar built from S/M/L dots, pills, rings and diamonds — starting with a 16-icon pack.</span>
+              <span class="card-text">Layered 9×9 visual grammar built from S/M/L dots, pills, rings and diamonds — starting with an 18-icon pack.</span>
             </span>
           </a>
         </li>

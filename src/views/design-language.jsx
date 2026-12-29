@@ -93,10 +93,10 @@ function DotPillLanguagePage() {
       <section className="dl-ceramic" aria-labelledby="dl-title">
         <header className="dl-hero">
           <div className="dl-hero-copy">
-            <p className="dl-eyebrow">Design language · v0.2 draft · Palette #5 Ceramic Pop</p>
+            <p className="dl-eyebrow">Design language · v0.3 · Palette #5 Ceramic Pop</p>
             <h1 id="dl-title">Dot &amp; Pill</h1>
             <p className="dl-lead">
-              A 9×9 grid-aligned visual language built from four elements — S/M/L dots, S/M/L straight &amp; angled pills, hollow rings and accent diamonds. Straight and angled contours fuse into pills; curves stay as tactile bead arcs.
+              A 9×9 layered graphic language built from four elements — S/M/L dots, straight &amp; curved pills, smooth rings, and accent diamonds. Weight layers encode real depth; smooth rings and arcs draw solid objects while dots mark abstract signals and trails.
             </p>
           </div>
           <div className="dl-hero-actions">
@@ -134,7 +134,7 @@ function DotPillLanguagePage() {
         <section className="dl-section" aria-labelledby="dl-icons-heading">
           <div className="dl-section-head">
             <div>
-              <h2 id="dl-icons-heading">16-icon core pack</h2>
+              <h2 id="dl-icons-heading">18-icon core pack</h2>
               <p className="dl-section-sub">Click any icon to toggle its idle and active states, or compare UI (24px) and showcase (48px) scale.</p>
             </div>
             <div className="dl-controls">
@@ -206,7 +206,7 @@ function DotPillLanguagePage() {
         </section>
 
         <footer className="dl-roadmap" aria-label="Language roadmap">
-          <span className="dl-roadmap-item is-done">01 · Icons (16)</span>
+          <span className="dl-roadmap-item is-done">01 · Icons (18)</span>
           <span className="dl-roadmap-item">02 · Controls (Switches &amp; Faders)</span>
           <span className="dl-roadmap-item">03 · UI Blocks &amp; States</span>
         </footer>
@@ -234,7 +234,7 @@ export function mountLanguageCardPreview(host) {
     if (!mounted) return;
     root.render(
       <div className="language-preview-grid">
-        {['play', 'sliders', 'search', 'theme'].map(name => (
+        {['folder', 'mail', 'play', 'search'].map(name => (
           <span key={name} className="language-preview-chip">
             <DotPillIcon name={name} active={active} size={24} showMatrix interactive={false} />
           </span>
